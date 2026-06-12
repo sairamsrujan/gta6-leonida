@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0510" />
+  <title>Grand Theft Auto VI — Welcome to Leonida</title>
+
+  <meta name="description" content="Grand Theft Auto VI. Welcome to Leonida. Two criminals. One city that never sleeps. Coming November 19, 2026 to PlayStation 5 and Xbox Series X|S." />
+  <meta name="author" content="Vice — a fan concept" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Grand Theft Auto VI — Welcome to Leonida" />
+  <meta property="og:description" content="Two criminals. One city. Coming November 19, 2026." />
+  <meta property="og:site_name" content="Rockstar Games" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Grand Theft Auto VI — Welcome to Leonida" />
+  <meta name="twitter:description" content="Two criminals. One city. Coming November 19, 2026." />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css?v=4" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Preloader ===== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <p class="preloader__over">Grand Theft Auto</p>
+      <div class="preloader__logo logo-vi">VI</div>
+      <div class="preloader__bar"><span id="preloaderFill"></span></div>
+      <p class="preloader__status"><span id="preloaderPct">0</span>% · ENTERING LEONIDA</p>
+    </div>
+  </div>
+
+  <!-- ===== Page-transition curtain ===== -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain__panels"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="curtain__logo logo-vi">VI</div>
+  </div>
+
+  <!-- ===== Ambient + motion overlays ===== -->
+  <div class="fx-grain" aria-hidden="true"></div>
+  <div class="fx-scan" aria-hidden="true"></div>
+  <div class="fx-vignette" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="trail" id="trail" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel"></span></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- ===== Header ===== -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="#top" data-magnetic data-transition aria-label="Grand Theft Auto VI — home">
+        <span class="nav__brand-over">Grand Theft Auto</span>
+        <span class="logo-vi nav__brand-vi">VI</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#trailer" class="nav__link" data-transition>Trailer</a>
+        <a href="#story" class="nav__link" data-transition>Story</a>
+        <a href="#world" class="nav__link" data-transition>Leonida</a>
+        <a href="#features" class="nav__link" data-transition>Features</a>
+        <a href="#editions" class="nav__link" data-transition>Editions</a>
+        <a href="#preorder" class="nav__cta" data-magnetic data-transition>Pre-order</a>
+      </nav>
+
+      <div class="nav__meta">
+        <span class="meta-label nav__clock" id="viceClock" aria-live="off"></span>
+        <button class="nav__kbd" id="paletteHint" aria-label="Open command palette"><kbd>⌘</kbd><kbd>K</kbd></button>
+      </div>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="hud" id="hud" aria-label="Chapters">
+    <a href="#hero" data-hud="hero"><i>01</i><em>Leonida</em></a>
+    <a href="#trailer" data-hud="trailer"><i>02</i><em>Trailer</em></a>
+    <a href="#story" data-hud="story"><i>03</i><em>Story</em></a>
+    <a href="#world" data-hud="world"><i>04</i><em>The World</em></a>
+    <a href="#features" data-hud="features"><i>05</i><em>Features</em></a>
+    <a href="#garage" data-hud="garage"><i>06</i><em>Garage</em></a>
+    <a href="#gallery" data-hud="gallery"><i>07</i><em>Gallery</em></a>
+    <a href="#editions" data-hud="editions"><i>08</i><em>Editions</em></a>
+    <a href="#preorder" data-hud="preorder"><i>09</i><em>Pre-order</em></a>
+  </nav>
+
+  <main id="main">
+    <span id="top"></span>
+
+    <!-- ===== Hero (WebGL shader + pinned scrub) ===== -->
+    <section class="hero" id="hero">
+      <div class="hero__pin" id="heroPin">
+        <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+        <div class="hero__sky" aria-hidden="true" data-hero="sky">
+          <div class="hero__sun" data-hero="sun"></div>
+          <div class="hero__stars"></div>
+          <div class="hero__grid" data-hero="grid"></div>
+        </div>
+        <div class="hero__palms" aria-hidden="true">
+          <svg class="palm palm--l" data-hero="palmL" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg"><g fill="#0a0510"><path d="M104 400 C100 320 97 244 96 170 C95 130 94 108 93 92 L107 90 C106 112 106 140 107 172 C109 246 114 322 126 400 Z"/><path d="M100 92 C62 82 30 106 10 150 C34 112 64 102 100 99 Z"/><path d="M100 91 C70 74 42 70 16 84 C44 76 72 82 100 96 Z"/><path d="M100 90 C82 62 66 42 44 26 C62 46 76 66 98 92 Z"/><path d="M100 90 C96 60 95 34 96 8 C99 34 101 60 103 88 Z"/><path d="M101 90 C116 60 132 40 152 22 C136 44 122 66 103 92 Z"/><path d="M101 91 C130 72 158 68 186 80 C158 74 130 80 101 96 Z"/><path d="M101 92 C138 84 168 104 192 148 C168 112 138 102 101 99 Z"/><path d="M99 94 C80 110 64 136 52 178 C68 140 82 118 100 100 Z"/><path d="M101 94 C120 112 136 140 148 182 C134 142 120 118 100 100 Z"/><circle cx="92" cy="97" r="6"/><circle cx="103" cy="100" r="6"/><circle cx="97" cy="105" r="5"/></g></svg>
+          <svg class="palm palm--r" data-hero="palmR" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg"><g fill="#0a0510"><path d="M104 400 C100 320 97 244 96 170 C95 130 94 108 93 92 L107 90 C106 112 106 140 107 172 C109 246 114 322 126 400 Z"/><path d="M100 92 C62 82 30 106 10 150 C34 112 64 102 100 99 Z"/><path d="M100 91 C70 74 42 70 16 84 C44 76 72 82 100 96 Z"/><path d="M100 90 C82 62 66 42 44 26 C62 46 76 66 98 92 Z"/><path d="M100 90 C96 60 95 34 96 8 C99 34 101 60 103 88 Z"/><path d="M101 90 C116 60 132 40 152 22 C136 44 122 66 103 92 Z"/><path d="M101 91 C130 72 158 68 186 80 C158 74 130 80 101 96 Z"/><path d="M101 92 C138 84 168 104 192 148 C168 112 138 102 101 99 Z"/><path d="M99 94 C80 110 64 136 52 178 C68 140 82 118 100 100 Z"/><path d="M101 94 C120 112 136 140 148 182 C134 142 120 118 100 100 Z"/><circle cx="92" cy="97" r="6"/><circle cx="103" cy="100" r="6"/><circle cx="97" cy="105" r="5"/></g></svg>
+        </div>
+
+        <div class="hero__content" data-hero="content">
+          <p class="hero__eyebrow" data-hero-in="eyebrow">Grand Theft Auto</p>
+          <h1 class="hero__title" data-hero="vi" data-hero-in="vi">
+            <img class="hero__logo" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2Fvi.b9b99ab9.png&w=640&q=75"
+                 alt="Grand Theft Auto VI" onerror="this.closest('.hero__title').classList.add('is-fallback')" />
+            <span class="hero__vi-text logo-vi" aria-hidden="true">VI</span>
+          </h1>
+          <p class="hero__tagline" data-hero-in="tagline">Welcome to <strong>Leonida</strong>. Two criminals. One city that never sleeps.</p>
+          <div class="hero__actions" data-hero-in="actions">
+            <button class="btn btn--primary" data-open-trailer data-magnetic data-cursor="play">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              Watch Trailer
+            </button>
+            <a class="btn btn--ghost" href="#preorder" data-magnetic>Pre-order Now</a>
+          </div>
+          <p class="hero__platforms" data-hero-in="platforms">Coming Nov 19, 2026 · PlayStation 5 · Xbox Series X|S</p>
+        </div>
+
+        <a class="hero__scroll" href="#stats" aria-label="Scroll down" data-hero="cue">
+          <span class="hero__scroll-dot"></span>
+          <span class="hero__scroll-label">Scroll</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Velocity ticker ===== -->
+    <div class="ticker" aria-hidden="true" id="ticker">
+      <div class="ticker__track" id="tickerTrack">
+        <span>Welcome to Leonida</span><span class="ticker__dot">✦</span>
+        <span>Active units in Vice City: <b data-live="units">12,408</b></span><span class="ticker__dot">✦</span>
+        <span>Two Criminals · One Dream</span><span class="ticker__dot">✦</span>
+        <span>Heat advisory: <b data-live="heat">91°F</b></span><span class="ticker__dot">✦</span>
+        <span>The Biggest Open World Ever Created</span><span class="ticker__dot">✦</span>
+        <span>Wanted levels issued today: <b data-live="wanted">3,121</b></span><span class="ticker__dot">✦</span>
+        <span>Coming November 19, 2026</span><span class="ticker__dot">✦</span>
+        <span>Welcome to Leonida</span><span class="ticker__dot">✦</span>
+        <span>Active units in Vice City: <b data-live="units">12,408</b></span><span class="ticker__dot">✦</span>
+        <span>Two Criminals · One Dream</span><span class="ticker__dot">✦</span>
+        <span>Heat advisory: <b data-live="heat">91°F</b></span><span class="ticker__dot">✦</span>
+        <span>The Biggest Open World Ever Created</span><span class="ticker__dot">✦</span>
+        <span>Wanted levels issued today: <b data-live="wanted">3,121</b></span><span class="ticker__dot">✦</span>
+        <span>Coming November 19, 2026</span><span class="ticker__dot">✦</span>
+      </div>
+    </div>
+
+    <!-- ===== Stats (count up) ===== -->
+    <section class="stats snap" id="stats" data-snap>
+      <div class="stats__bgtext" data-parallax data-speed="-0.25" aria-hidden="true">LEONIDA</div>
+      <div class="stats__grid">
+        <div class="stat" data-reveal><span class="stat__num"><span data-count="75">0</span><i>+</i></span><span class="stat__label">Square miles to roam</span></div>
+        <div class="stat" data-reveal><span class="stat__num"><span data-count="2">0</span></span><span class="stat__label">Playable protagonists</span></div>
+        <div class="stat" data-reveal><span class="stat__num"><span data-count="20">0</span><i>+</i></span><span class="stat__label">Radio stations</span></div>
+        <div class="stat" data-reveal><span class="stat__num"><span data-count="350">0</span><i>+</i></span><span class="stat__label">Licensed tracks</span></div>
+      </div>
+    </section>
+
+    <!-- ===== Countdown ===== -->
+    <section class="countdown snap" id="countdown" data-snap>
+      <div class="section-head" data-reveal>
+        <span class="section-kicker">The Wait Is Almost Over</span>
+        <h2 class="section-title" data-split>Launching in</h2>
+      </div>
+      <div class="countdown__grid" id="countdownGrid">
+        <div class="countdown__cell" data-reveal data-tilt><span class="countdown__num" id="cdDays">000</span><span class="countdown__label">Days</span></div>
+        <div class="countdown__cell" data-reveal data-tilt><span class="countdown__num" id="cdHours">00</span><span class="countdown__label">Hours</span></div>
+        <div class="countdown__cell" data-reveal data-tilt><span class="countdown__num" id="cdMins">00</span><span class="countdown__label">Minutes</span></div>
+        <div class="countdown__cell" data-reveal data-tilt><span class="countdown__num" id="cdSecs">00</span><span class="countdown__label">Seconds</span></div>
+      </div>
+      <p class="countdown__date" data-reveal>November 19, 2026 — worldwide</p>
+      <p class="countdown__human meta-label" id="cdHuman" data-reveal></p>
+    </section>
+
+    <!-- ===== Trailer ===== -->
+    <section class="trailer snap" id="trailer" data-snap>
+      <div class="section-head" data-reveal>
+        <span class="section-kicker">Official Trailer</span>
+        <h2 class="section-title" data-split>First look at Leonida</h2>
+      </div>
+      <button class="trailer__poster" data-open-trailer data-reveal data-cursor="play" aria-label="Play the official trailer">
+        <img class="media-img trailer__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FVice_City_02.1c840675.jpg&w=1920&q=75" alt="" loading="lazy" onerror="this.remove()" />
+        <video class="media-video trailer__video" muted loop playsinline preload="none" aria-hidden="true"
+          data-video-src="https://videos.pexels.com/video-files/8576767/8576767-hd_1920_1080_30fps.mp4"></video>
+        <div class="trailer__poster-bg" data-parallax data-speed="-0.12"></div>
+        <div class="trailer__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="trailer__meta"><span class="trailer__tag">Trailer 1</span><span class="trailer__runtime">1:31</span></div>
+      </button>
+    </section>
+
+    <!-- ===== Story / Characters ===== -->
+    <section class="story snap" id="story" data-snap>
+      <div class="story__bg" aria-hidden="true">
+        <video class="media-video story__video" muted loop playsinline preload="none"
+          data-video-src="https://videos.pexels.com/video-files/9806390/9806390-hd_1920_1080_25fps.mp4"></video>
+      </div>
+      <div class="section-head" data-reveal>
+        <span class="section-kicker">The Story</span>
+        <h2 class="section-title" data-split>A modern Bonnie &amp; Clyde</h2>
+        <p class="section-sub" data-reveal>Caught in a system that's rigged against them, Jason and Lucia have to learn the hard way: in Leonida, the only way out is to climb to the top — together, or not at all.</p>
+      </div>
+      <div class="chars">
+        <article class="char char--jason" data-reveal data-tilt data-cursor="meet">
+          <div class="char__portrait char__portrait--jason">
+            <img class="media-img char__photo" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FJason_Duval_01.6e287338.jpg&w=1280&q=75" alt="Jason" loading="lazy" onerror="this.remove()" />
+            <span class="char__initial" aria-hidden="true">J</span>
+            <span class="char__tag">↗ Meet Jason</span>
+          </div>
+          <div class="char__body">
+            <h3 class="char__name">Jason</h3>
+            <p class="char__role">The Drifter</p>
+            <p class="char__bio">Jason grew up around grifters and hustlers. Chasing an easy life in the Keys, he keeps telling himself the next score is the last one. Then he met Lucia — and "the last one" stopped being a lie he tells alone.</p>
+          </div>
+        </article>
+        <article class="char char--lucia" data-reveal data-tilt data-cursor="meet">
+          <div class="char__portrait char__portrait--lucia">
+            <img class="media-img char__photo" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FLucia_Caminos_01.f5023e0f.jpg&w=1280&q=75" alt="Lucia" loading="lazy" onerror="this.remove()" />
+            <span class="char__initial" aria-hidden="true">L</span>
+            <span class="char__tag">↗ Meet Lucia</span>
+          </div>
+          <div class="char__body">
+            <h3 class="char__name">Lucia</h3>
+            <p class="char__role">The Fighter</p>
+            <p class="char__bio">Life has been coming at Lucia hard her whole life. Fresh out of the Leonida Penitentiary, she's done playing fair. Smart moves only from here on out — and she's not about to let a man slow her down.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Regions (horizontal scroll, pinned) ===== -->
+    <section class="regions" id="world" aria-label="Explore Leonida">
+      <div class="regions__pin" id="regionsPin">
+        <div class="regions__head">
+          <span class="section-kicker">The World</span>
+          <h2 class="section-title" data-split>Explore Leonida</h2>
+          <p class="regions__hint">Scroll / drag →</p>
+        </div>
+        <div class="regions__viewport">
+          <div class="regions__track" id="regionsTrack" data-cursor="drag">
+            <article class="region" style="--tint:linear-gradient(160deg,#ff2e88,#7b2ff7)">
+              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FVice_City_01.332891cf.jpg&w=1600&q=75" alt="" loading="lazy" onerror="this.remove()" />
+              <video class="media-video region__video" muted loop playsinline preload="none" aria-hidden="true" data-video-hover
+                data-video-src="https://videos.pexels.com/video-files/8576767/8576767-hd_1920_1080_30fps.mp4"></video>
+              <span class="region__no">01</span>
+              <div class="region__body"><span class="meta-label region__meta">25.76° N · 80.19° W</span><h3 class="region__name">Vice City</h3><p class="region__desc">Neon, money and bad decisions. A coastal metropolis that glows brighter the later it gets.</p></div>
+            </article>
+            <article class="region" style="--tint:linear-gradient(160deg,#ff7a1a,#ff2e88)">
+              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FLeonida_Keys_01.1af17390.jpg&w=1600&q=75" alt="" loading="lazy" onerror="this.remove()" />
+              <span class="region__no">02</span>
+              <div class="region__body"><span class="meta-label region__meta">24.55° N · 81.78° W</span><h3 class="region__name">Leonida Keys</h3><p class="region__desc">Sun-bleached islands and turquoise water, strung out along the coast like a dare.</p></div>
+            </article>
+            <article class="region" style="--tint:linear-gradient(160deg,#21e6c1,#0077ff)">
+              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FPort_Gellhorn_01.386c1d6e.jpg&w=1600&q=75" alt="" loading="lazy" onerror="this.remove()" />
+              <span class="region__no">03</span>
+              <div class="region__body"><span class="meta-label region__meta">27.95° N · 82.45° W</span><h3 class="region__name">Port Gellhorn</h3><p class="region__desc">Industry, freight and rust on the gulf — where the cargo isn't always on the manifest.</p></div>
+            </article>
+            <article class="region" style="--tint:linear-gradient(160deg,#3bd16f,#0a8f3c)">
+              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FGrassrivers_01.3abae122.jpg&w=1600&q=75" alt="" loading="lazy" onerror="this.remove()" />
+              <span class="region__no">04</span>
+              <div class="region__body"><span class="meta-label region__meta">25.90° N · 81.30° W</span><h3 class="region__name">Grassrivers</h3><p class="region__desc">Endless wetlands. Airboats, alligators and places a body is never found.</p></div>
+            </article>
+            <article class="region" style="--tint:linear-gradient(160deg,#7b2ff7,#21e6c1)">
+              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FMount_Kalaga_National_Park_01.080f7cf3.jpg&w=1600&q=75" alt="" loading="lazy" onerror="this.remove()" />
+              <span class="region__no">05</span>
+              <div class="region__body"><span class="meta-label region__meta">30.30° N · 84.30° W</span><h3 class="region__name">Mount Kalaga</h3><p class="region__desc">Backcountry highways and big skies where everyone knows everyone — that's the problem.</p></div>
+            </article>
+            <article class="region" style="--tint:linear-gradient(160deg,#ffd16b,#ff5e3a)">
+              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FAmbrosia_01.0c8fad88.jpg&w=1600&q=75" alt="" loading="lazy" onerror="this.remove()" />
+              <span class="region__no">06</span>
+              <div class="region__body"><span class="meta-label region__meta">29.65° N · 83.10° W</span><h3 class="region__name">Ambrosia</h3><p class="region__desc">Sleepy towns and roadside diners. The kind of quiet that's hiding something.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section class="features snap" id="features" data-snap>
+      <div class="section-head" data-reveal>
+        <span class="section-kicker">Built Different</span>
+        <h2 class="section-title" data-split>A living, breathing world</h2>
+      </div>
+      <div class="features__grid">
+        <article class="feature" data-reveal data-tilt>
+          <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l5-2v13M8 21V8l6-3v16M14 21V9l7 3v9M3 21h18"/><path d="M10.5 9.5v1M10.5 13v1M10.5 16.5v1"/></svg></div>
+          <h3 class="feature__title">The biggest map ever</h3><p class="feature__desc">A full state to explore — dense cities, open coastline and wild interior, seamless from coast to swamp.</p>
+        </article>
+        <article class="feature" data-reveal data-tilt>
+          <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="16.5" cy="9" r="2.5"/><path d="M15 14.5c2.8 0 6 1.6 6 4.5"/></svg></div>
+          <h3 class="feature__title">Two protagonists</h3><p class="feature__desc">Switch between Jason and Lucia, or play missions that put them shoulder to shoulder.</p>
+        </article>
+        <article class="feature" data-reveal data-tilt>
+          <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 16a4 4 0 100-8 5.5 5.5 0 00-10.7 1.5A3.5 3.5 0 007 16h10z"/><path d="M12 16l-2 4h3l-2 4"/></svg></div>
+          <h3 class="feature__title">Dynamic weather</h3><p class="feature__desc">Roll with rolling storm fronts, flooding streets and hurricanes that reshape your night.</p>
+        </article>
+        <article class="feature" data-reveal data-tilt>
+          <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l1.5-5.5A2 2 0 017.4 9h9.2a2 2 0 011.9 1.5L20 16M4 16v3.5a.5.5 0 00.5.5H6a.5.5 0 00.5-.5V18h11v1.5a.5.5 0 00.5.5h1.5a.5.5 0 00.5-.5V16M4 16h16"/><path d="M7 13.5h1.5M15.5 13.5H17"/></svg></div>
+          <h3 class="feature__title">Next-gen detail</h3><p class="feature__desc">Crowds, traffic and physics rendered at a fidelity only possible on current-gen hardware.</p>
+        </article>
+        <article class="feature" data-reveal data-tilt>
+          <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div>
+          <h3 class="feature__title">Online evolves</h3><p class="feature__desc">A new chapter of online built from the ground up, growing with the world for years.</p>
+        </article>
+        <article class="feature" data-reveal data-tilt>
+          <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M7 9l10-5"/><circle cx="8.5" cy="14.5" r="2.5"/><path d="M15 13h3M15 16h3"/></svg></div>
+          <h3 class="feature__title">A soundtrack city</h3><p class="feature__desc">Dozens of stations, hundreds of tracks, and a city that scores your every move.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Immersive interactive 3D object ===== -->
+    <section class="immerse" id="immerse">
+      <canvas class="immerse__canvas" id="blobCanvas" aria-hidden="true"></canvas>
+      <div class="immerse__inner">
+        <span class="section-kicker" data-reveal>The Vibe</span>
+        <h2 class="section-title" data-split>A world that takes shape</h2>
+        <p class="immerse__hint" data-reveal>Keep scrolling · particles become Vice City ↓</p>
+      </div>
+    </section>
+
+    <!-- ===== Sticky stacking chapters ===== -->
+    <section class="stack" id="stack">
+      <div class="stack__intro">
+        <span class="section-kicker" data-reveal>Three ways to play</span>
+        <h2 class="section-title" data-split>Live the dream</h2>
+      </div>
+      <div class="stack__cards" id="stackCards">
+        <article class="stack__card" style="--c1:#ff2e88;--c2:#7b2ff7">
+          <img class="media-img stack__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FVice_City_06.34eff5bd.jpg&w=1920&q=75" alt="" loading="lazy" onerror="this.remove()" />
+          <video class="media-video stack__video" muted loop playsinline preload="none" aria-hidden="true"
+            data-video-src="https://videos.pexels.com/video-files/3554563/3554563-hd_1920_1080_30fps.mp4"></video>
+          <span class="stack__index">01</span><h3 class="stack__title">Run the streets</h3><p class="stack__text">Heists, hustles and high-speed getaways. Build an empire one bad decision at a time across Vice City's neon underworld.</p>
+        </article>
+        <article class="stack__card" style="--c1:#ff7a1a;--c2:#ff2e88">
+          <img class="media-img stack__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FLeonida_Keys_03.f73a61f6.jpg&w=1920&q=75" alt="" loading="lazy" onerror="this.remove()" />
+          <video class="media-video stack__video" muted loop playsinline preload="none" aria-hidden="true"
+            data-video-src="https://videos.pexels.com/video-files/4441056/4441056-hd_1920_1080_25fps.mp4"></video>
+          <span class="stack__index">02</span><h3 class="stack__title">Live the high life</h3><p class="stack__text">Beachfront mansions, exotic cars and a wardrobe that turns heads. Spend it faster than you can steal it.</p>
+        </article>
+        <article class="stack__card" style="--c1:#21e6c1;--c2:#2a6cff">
+          <img class="media-img stack__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FGrassrivers_03.da407d63.jpg&w=1920&q=75" alt="" loading="lazy" onerror="this.remove()" />
+          <video class="media-video stack__video" muted loop playsinline preload="none" aria-hidden="true"
+            data-video-src="https://videos.pexels.com/video-files/7564759/7564759-hd_1920_1080_24fps.mp4"></video>
+          <span class="stack__index">03</span><h3 class="stack__title">Go off the grid</h3><p class="stack__text">Disappear into the Grassrivers, ride the Keys at sunset, or vanish into the backcountry. Leonida is yours to lose.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== The Garage: interactive 3D car (drag to rotate) ===== -->
+    <section class="garage" id="garage">
+      <canvas class="garage__canvas" id="carCanvas" aria-hidden="true" data-cursor="drag"></canvas>
+      <div class="garage__inner">
+        <span class="section-kicker" data-reveal>The Garage</span>
+        <h2 class="section-title" data-split>Take it for a spin</h2>
+        <p class="garage__hint" data-reveal>Drag to rotate · your first ride in Leonida</p>
+      </div>
+    </section>
+
+    <!-- ===== Gallery (real media + image trail) ===== -->
+    <section class="gallery snap" id="gallery" data-snap data-trail>
+      <div class="section-head" data-reveal>
+        <span class="section-kicker">Screenshots</span>
+        <h2 class="section-title" data-split>Postcards from Vice City</h2>
+      </div>
+      <div class="gallery__grid">
+        <figure class="shot shot--1" data-reveal data-cursor="view"><img class="media-img shot__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FVice_City_03.9b0e117a.jpg&w=1920&q=75" alt="Vice City from above" loading="lazy" onerror="this.remove()" /><figcaption><span class="meta-label">Fig. 01</span>Vice City from above</figcaption></figure>
+        <figure class="shot shot--2" data-reveal data-cursor="view"><img class="media-img shot__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FLeonida_Keys_02.fa5d8dc9.jpg&w=1280&q=75" alt="Life in the Keys" loading="lazy" onerror="this.remove()" /><figcaption><span class="meta-label">Fig. 02</span>Life in the Keys</figcaption></figure>
+        <figure class="shot shot--3" data-reveal data-cursor="view"><img class="media-img shot__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FVice_City_05.e8171acb.jpg&w=1280&q=75" alt="Vice Beach" loading="lazy" onerror="this.remove()" /><figcaption><span class="meta-label">Fig. 03</span>Vice Beach</figcaption></figure>
+        <figure class="shot shot--4" data-reveal data-cursor="view"><img class="media-img shot__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FGrassrivers_02.9d9c5cbf.jpg&w=1440&q=75" alt="Out in Grassrivers" loading="lazy" onerror="this.remove()" /><figcaption><span class="meta-label">Fig. 04</span>Out in Grassrivers</figcaption></figure>
+        <figure class="shot shot--5" data-reveal data-cursor="view"><img class="media-img shot__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FVice_City_08.a5c9c85d.jpg&w=1440&q=75" alt="Downtown, after midnight" loading="lazy" onerror="this.remove()" /><figcaption><span class="meta-label">Fig. 05</span>Downtown, after midnight</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ===== Editions ===== -->
+    <section class="editions snap" id="editions" data-snap>
+      <div class="section-head" data-reveal>
+        <span class="section-kicker">Choose Your Edition</span>
+        <h2 class="section-title" data-split>Get in early</h2>
+      </div>
+      <div class="editions__grid">
+        <article class="edition" data-reveal data-tilt>
+          <h3 class="edition__name">Standard</h3>
+          <p class="edition__price"><span>$</span>69<small>.99</small></p>
+          <ul class="edition__list"><li>Grand Theft Auto VI base game</li><li>Pre-order bonus: Vice cash drop</li><li>Exclusive starter vehicle</li></ul>
+          <a href="#preorder" class="btn btn--ghost edition__btn" data-magnetic>Select</a>
+        </article>
+        <article class="edition edition--featured" data-reveal data-tilt>
+          <span class="edition__flag">Most Popular</span>
+          <h3 class="edition__name">Deluxe</h3>
+          <p class="edition__price"><span>$</span>99<small>.99</small></p>
+          <ul class="edition__list"><li>Everything in Standard</li><li>Expansion pass &amp; bonus missions</li><li>Garage of premium vehicles</li><li>Full wardrobe &amp; weapon pack</li></ul>
+          <a href="#preorder" class="btn btn--primary edition__btn" data-magnetic>Select</a>
+        </article>
+        <article class="edition" data-reveal data-tilt>
+          <h3 class="edition__name">Collector's</h3>
+          <p class="edition__price"><span>$</span>249<small>.99</small></p>
+          <ul class="edition__list"><li>Everything in Deluxe</li><li>Physical steelbook &amp; map of Leonida</li><li>Numbered collector's statue</li><li>Lifetime Vice City membership</li></ul>
+          <a href="#preorder" class="btn btn--ghost edition__btn" data-magnetic>Select</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="faq snap" id="faq" data-snap>
+      <div class="section-head" data-reveal>
+        <span class="section-kicker">Need to know</span>
+        <h2 class="section-title" data-split>Questions</h2>
+      </div>
+      <div class="faq__list">
+        <details class="faq__item" data-reveal><summary>When does Grand Theft Auto VI release?<i></i></summary><div class="faq__body"><p>GTA VI launches worldwide on November 19, 2026 for PlayStation 5 and Xbox Series X|S.</p></div></details>
+        <details class="faq__item" data-reveal><summary>Where is the game set?<i></i></summary><div class="faq__body"><p>In the sun-soaked state of Leonida and its centerpiece, Vice City — the largest, most detailed world in the series to date.</p></div></details>
+        <details class="faq__item" data-reveal><summary>Can I play as two characters?<i></i></summary><div class="faq__body"><p>Yes. Step into the lives of Jason and Lucia, switching between them and playing missions that bring them together.</p></div></details>
+        <details class="faq__item" data-reveal><summary>Will it come to PC?<i></i></summary><div class="faq__body"><p>Launch is on PS5 and Xbox Series X|S. Join the list below and you'll be the first to hear about future platforms.</p></div></details>
+      </div>
+    </section>
+
+    <!-- ===== Pre-order / Newsletter ===== -->
+    <section class="preorder snap" id="preorder" data-snap>
+      <div class="preorder__card" data-reveal>
+        <div class="preorder__glow" aria-hidden="true"></div>
+        <h2 class="preorder__title" data-split>Be first into Leonida</h2>
+        <p class="preorder__sub">Join the list for pre-order access, exclusive reveals and your shot at the beta. No spam — just Vice City.</p>
+        <form class="preorder__form" id="signupForm" novalidate>
+          <label class="sr-only" for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" required />
+          <button type="submit" class="btn btn--primary" data-magnetic>Notify Me</button>
+        </form>
+        <p class="preorder__msg" id="signupMsg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__col footer__col--brand">
+        <div class="footer__brand"><span class="footer__over">Grand Theft Auto</span><span class="logo-vi footer__vi">VI</span></div>
+        <p class="footer__tagline">Two criminals. One city that never sleeps.</p>
+        <p class="meta-label footer__release">Worldwide · November 19 2026</p>
+      </div>
+      <div class="footer__col">
+        <p class="meta-label footer__heading">Explore</p>
+        <nav class="footer__nav" aria-label="Footer">
+          <a href="#trailer" data-transition>Trailer</a><a href="#story" data-transition>Story</a><a href="#world" data-transition>Leonida</a>
+          <a href="#features" data-transition>Features</a><a href="#editions" data-transition>Editions</a><a href="#faq" data-transition>FAQ</a>
+        </nav>
+      </div>
+      <div class="footer__col footer__col--legal">
+        <p class="meta-label footer__heading">Platforms</p>
+        <p class="footer__platforms">PlayStation®5 &nbsp;·&nbsp; Xbox Series X|S</p>
+        <div class="footer__rating" aria-label="Rating: Mature 17+">
+          <span class="rating__box">M</span>
+          <span class="rating__txt">MATURE 17+<br><small>Blood · Strong Language · Violence</small></span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__legal">Fan-made concept site — <strong>not affiliated with, authorized or endorsed by Rockstar Games or Take-Two Interactive</strong>. "Grand Theft Auto" and all related marks are trademarks of their respective owners. Game screenshots © Rockstar Games / Take-Two Interactive, from the official press materials. Ambient footage via Pexels. Built as a design tribute.</p>
+      <p class="footer__copy">© 2026 · A Vice City Concept · <button class="footer__colophon" id="colophonBtn">Designed with AI, hand-tuned by a human ↗</button></p>
+    </div>
+  </footer>
+
+  <!-- ===== Trailer Modal ===== -->
+  <div class="modal" id="trailerModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Official trailer">
+    <div class="modal__backdrop" data-close-trailer></div>
+    <div class="modal__dialog">
+      <button class="modal__close" data-close-trailer aria-label="Close trailer">&times;</button>
+      <div class="modal__video" id="modalVideo"></div>
+      <a class="modal__fallback" href="https://www.youtube.com/results?search_query=Grand+Theft+Auto+VI+official+trailer" target="_blank" rel="noopener">Trouble loading? Watch on YouTube ↗</a>
+    </div>
+  </div>
+
+  <!-- ===== Command palette ===== -->
+  <div class="palette" id="palette" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette__backdrop" data-close-palette></div>
+    <div class="palette__box">
+      <input class="palette__input" id="paletteInput" type="text" placeholder="Where to? Try 'trailer', 'night', 'sound'…" autocomplete="off" spellcheck="false" />
+      <ul class="palette__list" id="paletteList" role="listbox"></ul>
+      <p class="palette__hint meta-label">↑↓ navigate · ↵ select · esc close</p>
+    </div>
+  </div>
+
+  <!-- ===== Build notes (colophon) ===== -->
+  <div class="notes" id="notes" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Build notes">
+    <div class="notes__backdrop" data-close-notes></div>
+    <div class="notes__box">
+      <button class="modal__close notes__close" data-close-notes aria-label="Close build notes">&times;</button>
+      <p class="meta-label">Build notes · 001</p>
+      <h3 class="notes__title">Designed with AI.<br>Hand-tuned by a human.</h3>
+      <ul class="notes__list">
+        <li><b>Motion</b> — GSAP ScrollTrigger · Lenis inertial scroll · pinned scrub scenes</li>
+        <li><b>WebGL</b> — 2 hand-written GLSL shaders (day→night sky w/ ocean reflection · 13,000-particle morph) · Three.js low-poly garage</li>
+        <li><b>Sound</b> — Web Audio synth pad, zero audio files</li>
+        <li><b>Type</b> — Anton · Archivo · Inter, split-text masking + decode effects</li>
+        <li><b>Detail</b> — ~74 scroll triggers · custom cursor · magnetic UI · day/night synced to your clock · 0 frameworks</li>
+      </ul>
+      <p class="notes__credit">Game screenshots © Rockstar Games / Take-Two Interactive. Fan tribute — not affiliated. Footage via Pexels.</p>
+    </div>
+  </div>
+
+  <!-- ===== Floating controls ===== -->
+  <button class="audio-toggle" id="audioToggle" aria-pressed="false" aria-label="Toggle ambient audio">
+    <span class="audio-bars"><i></i><i></i><i></i><i></i></span>
+    <span class="audio-label">Sound</span>
+  </button>
+  <button class="to-top" id="toTop" aria-label="Back to top" data-magnetic data-transition>↑</button>
+
+  <!-- ===== Motion libraries (GSAP + ScrollTrigger + Lenis) ===== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/main.js?v=8"></script>
+</body>
+</html>
