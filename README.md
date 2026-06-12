@@ -98,6 +98,16 @@ features · "live the dream" stack · gallery · editions · FAQ · pre-order ·
 - **Newsletter** with client-side validation
 - Accessible: skip link, focus states, `aria` on nav/modal, full `prefers-reduced-motion` path
 
+## Intelligence layer
+
+- **Official VI logo** in the hero (press PNG, text fallback)
+- **Command palette** — ⌘K / Ctrl-K / `/`: jump anywhere, play trailer, toggle sound, toggle day/night, build notes
+- **Chapter HUD** — right-edge wayfinding rail, scroll-synced (desktop)
+- **Time-aware sky** — visitors after 7 PM land on the night/moon hero; live `Vice City · 9:42 PM EST` clock in the nav
+- **Live intel ticker** — drifting "active units / heat / wanted levels" stats
+- **Text decode** on kickers & nav, **card spotlight** following the cursor, **rare night lightning** in the shader
+- **Countdown humanizer** ("That's ~23 weekends…") and a **colophon / Build Notes** overlay (footer link)
+
 ## Customize
 
 - Launch date / trailer ID → top of `js/main.js` (`LAUNCH`, `TRAILER_ID`)
