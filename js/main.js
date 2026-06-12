@@ -327,6 +327,72 @@
     input?.addEventListener("input", () => input.classList.remove("is-error"));
   }
 
+  /* ---------- Hero VI sparkle (glitter dust on the wordmark) ---------- */
+  function setupHeroSparkle() {
+    if (!motion) return;
+    const h1 = $(".hero__title");
+    if (!h1) return;
+    const canvas = document.createElement("canvas");
+    canvas.className = "hero__sparkle";
+    canvas.setAttribute("aria-hidden", "true");
+    h1.appendChild(canvas);
+    const ctx = canvas.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let pts = [], W = 0, H = 0;
+
+    const build = () => {
+      const r = h1.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      W = canvas.width = Math.round(r.width * 1.24 * dpr);
+      H = canvas.height = Math.round(r.height * 1.24 * dpr);
+      const fs = parseFloat(getComputedStyle(h1).fontSize) * dpr;
+      const m = document.createElement("canvas"); m.width = W; m.height = H;
+      const mx = m.getContext("2d");
+      mx.font = `${fs}px Anton, "Arial Narrow", Impact, sans-serif`;
+      mx.textAlign = "center"; mx.textBaseline = "middle";
+      mx.fillText("VI", W / 2, H / 2);
+      const data = mx.getImageData(0, 0, W, H).data;
+      pts = [];
+      let guard = 0;
+      while (pts.length < 1400 && guard++ < 80000) {
+        const x = (Math.random() * W) | 0;
+        // bias the glitter toward the lower body of the glyphs
+        const y = (H * (0.3 + 0.7 * Math.sqrt(Math.random()))) | 0;
+        if (data[(y * W + x) * 4 + 3] > 128) {
+          pts.push({ x, y, oy: y, s: (0.6 + Math.random() * 1.7) * dpr, p: Math.random() * Math.PI * 2, v: 0.03 + Math.random() * 0.14, hue: Math.random() });
+        }
+      }
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(build, 50));
+    else build();
+    window.addEventListener("resize", build);
+
+    let running = true;
+    ScrollTrigger.create({
+      trigger: "#hero", start: "top bottom", end: "bottom top",
+      onToggle: (s) => { running = s.isActive; if (running) requestAnimationFrame(loop); },
+    });
+    const t0 = performance.now();
+    function loop() {
+      if (!running) return;
+      const t = (performance.now() - t0) / 1000;
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "lighter";
+      for (const pt of pts) {
+        const tw = Math.abs(Math.sin(t * (1.4 + pt.v * 9) + pt.p));
+        pt.y -= pt.v * dpr;                                   // slow rise…
+        if (pt.y < pt.oy - 44 * dpr) pt.y = pt.oy;            // …then settle home
+        const fade = 1 - Math.min(1, (pt.oy - pt.y) / (46 * dpr));
+        const a = (0.12 + 0.88 * tw) * (0.35 + 0.65 * fade);
+        const c = pt.hue < 0.45 ? "255,255,255" : pt.hue < 0.8 ? "255,130,205" : "160,235,255";
+        ctx.fillStyle = "rgba(" + c + "," + a.toFixed(3) + ")";
+        ctx.fillRect(pt.x, pt.y, pt.s, pt.s);
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+
   /* ---------- Text decode/scramble ---------- */
   const SCRAMBLE_CHARS = "█▓▒░<>/\\|VI$#%&";
   function scrambleText(el, duration = 700) {
@@ -1093,6 +1159,7 @@
     setupParallax();
     setupHeroScrub();
     setupHeroShader();
+    setupHeroSparkle();
     setupMorph();
     setupCar();
     setupRegions();

@@ -1155,6 +1155,12 @@ html.no-motion .snap { scroll-snap-align: start; }
    ================================================================= */
 
 /* Hero wordmark: classic gradient VI (user preference — official PNG retired) */
+.hero__title { position: relative; display: inline-block; }
+.hero__sparkle {
+  position: absolute; left: -12%; top: -12%;
+  width: 124%; height: 124%;
+  pointer-events: none;
+}
 
 /* Nav clock + ⌘K chip */
 .nav__meta { display: flex; align-items: center; gap: 14px; margin-left: auto; margin-right: 18px; }
@@ -1350,7 +1356,7 @@ html.no-motion .snap { scroll-snap-align: start; }
     transition-duration: .001ms !important; scroll-behavior: auto !important;
   }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
-  .cursor, .cursor-dot, .scroll-progress, .cursor-glow, .trail, .hero__canvas, .immerse__canvas, .garage__canvas, .ripple-canvas, .media-video, .hud { display: none !important; }
+  .cursor, .cursor-dot, .scroll-progress, .cursor-glow, .trail, .hero__canvas, .immerse__canvas, .garage__canvas, .ripple-canvas, .media-video, .hud, .hero__sparkle { display: none !important; }
   .split-word, .split-word__inner { overflow: visible !important; transform: none !important; }
   .stack__card { position: relative; top: 0; }
   .curtain { display: none !important; }
