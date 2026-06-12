@@ -297,9 +297,10 @@
     const modal = $("#trailerModal"), slot = $("#modalVideo");
     if (!modal || !slot) return;
     let last = null;
-    const open = () => {
+    const open = (e) => {
+      const id = (e && e.currentTarget && e.currentTarget.getAttribute && e.currentTarget.getAttribute("data-open-trailer")) || TRAILER_ID;
       last = document.activeElement;
-      slot.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${TRAILER_ID}?autoplay=1&rel=0" title="Grand Theft Auto VI Trailer 1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      slot.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Grand Theft Auto VI Trailer" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
       modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden"; lenis?.stop();
       $(".modal__close", modal)?.focus();
@@ -391,11 +392,12 @@
     const root = $("#palette"), input = $("#paletteInput"), list = $("#paletteList");
     if (!root || !input || !list) return;
     const ACTIONS = [
-      { label: "Watch Trailer", hint: "play", run: () => $("[data-open-trailer]")?.click() },
+      { label: "Watch Trailer 2", hint: "play", run: () => $('[data-open-trailer="VQRLujxTm3c"]')?.click() },
+      { label: "Watch Trailer 1", hint: "play", run: () => $(".trailer__poster")?.click() },
       { label: "Toggle Sound", hint: "audio", run: () => $("#audioToggle")?.click() },
       { label: "Toggle Day / Night", hint: "sky", run: () => skyCtl && skyCtl.toggle() },
       { label: "Build Notes", hint: "colophon", run: () => openNotes && openNotes() },
-      ...[["Top", "#top"], ["Trailer", "#trailer"], ["Story", "#story"], ["The World", "#world"], ["Features", "#features"], ["The Garage", "#garage"], ["Gallery", "#gallery"], ["Editions", "#editions"], ["FAQ", "#faq"], ["Pre-order", "#preorder"]]
+      ...[["Top", "#top"], ["Trailer", "#trailer"], ["Story", "#story"], ["The Cast", "#cast"], ["The World", "#world"], ["Features", "#features"], ["The Garage", "#garage"], ["Gallery", "#gallery"], ["Editions", "#editions"], ["FAQ", "#faq"], ["Wishlist", "#preorder"]]
         .map(([label, href]) => ({ label, hint: "go to", run: () => (curtainGo ? curtainGo(href) : scrollTo(href)) })),
     ];
     let filtered = ACTIONS, sel = 0, lastFocus = null;

@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://images.pexels.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=4" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -86,12 +86,13 @@
     <a href="#hero" data-hud="hero"><i>01</i><em>Leonida</em></a>
     <a href="#trailer" data-hud="trailer"><i>02</i><em>Trailer</em></a>
     <a href="#story" data-hud="story"><i>03</i><em>Story</em></a>
-    <a href="#world" data-hud="world"><i>04</i><em>The World</em></a>
-    <a href="#features" data-hud="features"><i>05</i><em>Features</em></a>
-    <a href="#garage" data-hud="garage"><i>06</i><em>Garage</em></a>
-    <a href="#gallery" data-hud="gallery"><i>07</i><em>Gallery</em></a>
-    <a href="#editions" data-hud="editions"><i>08</i><em>Editions</em></a>
-    <a href="#preorder" data-hud="preorder"><i>09</i><em>Pre-order</em></a>
+    <a href="#cast" data-hud="cast"><i>04</i><em>The Cast</em></a>
+    <a href="#world" data-hud="world"><i>05</i><em>The World</em></a>
+    <a href="#features" data-hud="features"><i>06</i><em>Features</em></a>
+    <a href="#garage" data-hud="garage"><i>07</i><em>Garage</em></a>
+    <a href="#gallery" data-hud="gallery"><i>08</i><em>Gallery</em></a>
+    <a href="#editions" data-hud="editions"><i>09</i><em>Editions</em></a>
+    <a href="#preorder" data-hud="preorder"><i>10</i><em>Wishlist</em></a>
   </nav>
 
   <main id="main">
@@ -113,16 +114,12 @@
 
         <div class="hero__content" data-hero="content">
           <p class="hero__eyebrow" data-hero-in="eyebrow">Grand Theft Auto</p>
-          <h1 class="hero__title" data-hero="vi" data-hero-in="vi">
-            <img class="hero__logo" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2Fvi.b9b99ab9.png&w=640&q=75"
-                 alt="Grand Theft Auto VI" onerror="this.closest('.hero__title').classList.add('is-fallback')" />
-            <span class="hero__vi-text logo-vi" aria-hidden="true">VI</span>
-          </h1>
+          <h1 class="hero__title logo-vi" data-hero="vi" data-hero-in="vi">VI</h1>
           <p class="hero__tagline" data-hero-in="tagline">Welcome to <strong>Leonida</strong>. Two criminals. One city that never sleeps.</p>
           <div class="hero__actions" data-hero-in="actions">
-            <button class="btn btn--primary" data-open-trailer data-magnetic data-cursor="play">
+            <button class="btn btn--primary" data-open-trailer="VQRLujxTm3c" data-magnetic data-cursor="play">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-              Watch Trailer
+              Watch Trailer 2
             </button>
             <a class="btn btn--ghost" href="#preorder" data-magnetic>Pre-order Now</a>
           </div>
@@ -131,7 +128,7 @@
 
         <a class="hero__scroll" href="#stats" aria-label="Scroll down" data-hero="cue">
           <span class="hero__scroll-dot"></span>
-          <span class="hero__scroll-label">Scroll</span>
+          <span class="hero__scroll-label">Scroll for more content</span>
         </a>
       </div>
     </section>
@@ -155,6 +152,16 @@
         <span>Coming November 19, 2026</span><span class="ticker__dot">✦</span>
       </div>
     </div>
+
+    <!-- ===== Place card: Vice City, USA. ===== -->
+    <section class="place" id="place" aria-label="Vice City, USA">
+      <img class="media-img place__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FVice_City_04.00931b7e.jpg&w=1920&q=75" alt="" loading="lazy" onerror="this.remove()" data-parallax data-speed="-0.15" />
+      <div class="place__shade" aria-hidden="true"></div>
+      <div class="place__inner">
+        <h2 class="place__title" data-split>Vice City, USA.</h2>
+        <p class="place__sub" data-reveal>Where the neon never sleeps and the tide hides everything.</p>
+      </div>
+    </section>
 
     <!-- ===== Stats (count up) ===== -->
     <section class="stats snap" id="stats" data-snap>
@@ -218,9 +225,10 @@
             <span class="char__tag">↗ Meet Jason</span>
           </div>
           <div class="char__body">
-            <h3 class="char__name">Jason</h3>
+            <h3 class="char__name">Jason Duval</h3>
             <p class="char__role">The Drifter</p>
-            <p class="char__bio">Jason grew up around grifters and hustlers. Chasing an easy life in the Keys, he keeps telling himself the next score is the last one. Then he met Lucia — and "the last one" stopped being a lie he tells alone.</p>
+            <p class="char__quote">"If anything happens, I'm right behind you."</p>
+            <p class="char__bio">Jason wants an easy life — but things just keep getting harder. Running odd jobs in the Keys, he keeps telling himself the next score is the last one. Then he met Lucia.</p>
           </div>
         </article>
         <article class="char char--lucia" data-reveal data-tilt data-cursor="meet">
@@ -230,9 +238,68 @@
             <span class="char__tag">↗ Meet Lucia</span>
           </div>
           <div class="char__body">
-            <h3 class="char__name">Lucia</h3>
+            <h3 class="char__name">Lucia Caminos</h3>
             <p class="char__role">The Fighter</p>
-            <p class="char__bio">Life has been coming at Lucia hard her whole life. Fresh out of the Leonida Penitentiary, she's done playing fair. Smart moves only from here on out — and she's not about to let a man slow her down.</p>
+            <p class="char__quote">"The only thing that matters is who you know and what you got."</p>
+            <p class="char__bio">Lucia's father taught her to fight as soon as she could walk. Fresh out of the Leonida Penitentiary, she's done waiting on luck — and a life with Jason could be her way out.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== The Cast ===== -->
+    <section class="cast snap" id="cast" data-snap>
+      <div class="section-head" data-reveal>
+        <span class="section-kicker">The Cast</span>
+        <h2 class="section-title" data-split>Everyone has an angle</h2>
+      </div>
+      <div class="cast__grid">
+        <article class="cast__card" data-reveal data-tilt data-cursor="meet">
+          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FCal_Hampton_01.86793e65.jpg&w=1280&q=75" alt="Cal Hampton" loading="lazy" onerror="this.remove()" />
+          <div class="cast__body">
+            <span class="meta-label cast__where">— Vice City</span>
+            <h3 class="cast__name">Cal Hampton</h3>
+            <p class="cast__quote">"What if everything on the internet was true?"</p>
+          </div>
+        </article>
+        <article class="cast__card" data-reveal data-tilt data-cursor="meet">
+          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FBoobie_Ike_01.8aee3bef.jpg&w=1280&q=75" alt="Boobie Ike" loading="lazy" onerror="this.remove()" />
+          <div class="cast__body">
+            <span class="meta-label cast__where">— Leonida Keys</span>
+            <h3 class="cast__name">Boobie Ike</h3>
+            <p class="cast__quote">"It's all about heart — the Jack of Hearts."</p>
+          </div>
+        </article>
+        <article class="cast__card" data-reveal data-tilt data-cursor="meet">
+          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FDreQuan_Priest_01.10a7473c.jpg&w=1280&q=75" alt="Dre'Quan Priest" loading="lazy" onerror="this.remove()" />
+          <div class="cast__body">
+            <span class="meta-label cast__where">— Grassrivers</span>
+            <h3 class="cast__name">Dre'Quan Priest</h3>
+            <p class="cast__quote">"If the record's a hit, DJs gonna be spinnin' it."</p>
+          </div>
+        </article>
+        <article class="cast__card" data-reveal data-tilt data-cursor="meet">
+          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FReal_Dimez_01.c74db009.jpg&w=1280&q=75" alt="Real Dimez" loading="lazy" onerror="this.remove()" />
+          <div class="cast__body">
+            <span class="meta-label cast__where">— Port Gellhorn</span>
+            <h3 class="cast__name">Real Dimez</h3>
+            <p class="cast__quote">"One hit away from fame."</p>
+          </div>
+        </article>
+        <article class="cast__card" data-reveal data-tilt data-cursor="meet">
+          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FRaul_Bautista_01.b4438643.jpg&w=1280&q=75" alt="Raul Bautista" loading="lazy" onerror="this.remove()" />
+          <div class="cast__body">
+            <span class="meta-label cast__where">— Ambrosia</span>
+            <h3 class="cast__name">Raul Bautista</h3>
+            <p class="cast__quote">"Experience counts. A professional adapts."</p>
+          </div>
+        </article>
+        <article class="cast__card" data-reveal data-tilt data-cursor="meet">
+          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FBrian_Heder_01.10393e61.jpg&w=1280&q=75" alt="Brian Heder" loading="lazy" onerror="this.remove()" />
+          <div class="cast__body">
+            <span class="meta-label cast__where">— Mount Kalaga</span>
+            <h3 class="cast__name">Brian Heder</h3>
+            <p class="cast__quote">"Nothing better than a Mudslide at sunset."</p>
           </div>
         </article>
       </div>
@@ -367,6 +434,16 @@
       </div>
     </section>
 
+    <!-- ===== Only in Leonida — quote interstitial ===== -->
+    <section class="quotefull" id="onlyleonida" aria-label="Only in Leonida">
+      <img class="media-img quotefull__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FVice_City_09.632112c4.jpg&w=1920&q=75" alt="" loading="lazy" onerror="this.remove()" data-parallax data-speed="-0.12" />
+      <div class="quotefull__shade" aria-hidden="true"></div>
+      <div class="quotefull__inner">
+        <span class="section-kicker" data-reveal>Only in Leonida</span>
+        <p class="quotefull__text" data-split>After dark, the neon makes promises the morning can't keep.</p>
+      </div>
+    </section>
+
     <!-- ===== Gallery (real media + image trail) ===== -->
     <section class="gallery snap" id="gallery" data-snap data-trail>
       <div class="section-head" data-reveal>
@@ -434,7 +511,7 @@
         <form class="preorder__form" id="signupForm" novalidate>
           <label class="sr-only" for="email">Email address</label>
           <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" required />
-          <button type="submit" class="btn btn--primary" data-magnetic>Notify Me</button>
+          <button type="submit" class="btn btn--primary" data-magnetic>Wishlist Now</button>
         </form>
         <p class="preorder__msg" id="signupMsg" role="status" aria-live="polite"></p>
       </div>
@@ -521,6 +598,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="js/main.js?v=8"></script>
+  <script src="js/main.js?v=9"></script>
 </body>
 </html>

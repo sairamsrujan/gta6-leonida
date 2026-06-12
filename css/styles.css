@@ -1154,15 +1154,7 @@ html.no-motion .snap { scroll-snap-align: start; }
    INTELLIGENCE LAYER: logo, clock, palette, HUD, spotlight, colophon
    ================================================================= */
 
-/* Official VI logo in hero (text fallback via .is-fallback) */
-.hero__title { line-height: 0; }
-.hero__logo {
-  display: inline-block; width: clamp(220px, 34vw, 460px); height: auto;
-  filter: drop-shadow(0 10px 44px rgba(255,46,136,.35));
-}
-.hero__vi-text { display: none; font-size: clamp(140px, 38vw, 420px); line-height: .82; }
-.hero__title.is-fallback .hero__logo { display: none; }
-.hero__title.is-fallback .hero__vi-text { display: inline-block; }
+/* Hero wordmark: classic gradient VI (user preference — official PNG retired) */
 
 /* Nav clock + ⌘K chip */
 .nav__meta { display: flex; align-items: center; gap: 14px; margin-left: auto; margin-right: 18px; }
@@ -1276,6 +1268,78 @@ html.no-motion .snap { scroll-snap-align: start; }
 
 /* Countdown humanizer */
 .countdown__human { text-align: center; margin-top: 10px; display: block; color: var(--muted-2); }
+
+/* =================================================================
+   ROCKSTAR DNA: pull-quotes, place card, quote interstitial, cast
+   ================================================================= */
+
+/* Character pull-quote */
+.char__quote {
+  position: relative; margin: 14px 0 14px; padding-left: 18px;
+  font-family: var(--head); font-weight: 800; font-style: italic;
+  font-size: clamp(16px, 2.2vw, 20px); line-height: 1.35; color: var(--cream);
+}
+.char__quote::before {
+  content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px;
+  border-radius: 3px; background: var(--sunset);
+}
+
+/* "Vice City, USA." place card */
+.place, .quotefull {
+  position: relative; min-height: 72vh; display: grid; place-items: center;
+  overflow: hidden; isolation: isolate; text-align: center; padding: clamp(70px, 10vw, 130px) var(--pad);
+}
+.place__img, .quotefull__img { z-index: 0; filter: saturate(1.05); }
+.place__shade, .quotefull__shade {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(7,3,13,.88) 0%, rgba(7,3,13,.28) 38%, rgba(7,3,13,.3) 62%, rgba(7,3,13,.92) 100%);
+}
+.place__inner, .quotefull__inner { position: relative; z-index: 2; max-width: 900px; }
+.place__title {
+  font-family: var(--display); font-size: clamp(48px, 9vw, 120px);
+  text-transform: uppercase; line-height: .94; letter-spacing: -.01em;
+  text-shadow: 0 8px 60px rgba(0,0,0,.6);
+}
+.place__sub {
+  margin-top: 18px; color: rgba(255,255,255,.85); font-size: clamp(15px, 2vw, 19px);
+  font-weight: 500; text-shadow: 0 2px 18px rgba(0,0,0,.6);
+}
+
+/* "Only in Leonida" quote interstitial */
+.quotefull__text {
+  font-family: var(--display); font-size: clamp(30px, 5.4vw, 64px);
+  text-transform: uppercase; line-height: 1.04; color: var(--cream);
+  text-shadow: 0 8px 60px rgba(0,0,0,.65);
+}
+
+/* The Cast */
+.cast { max-width: var(--maxw); margin: 0 auto; padding: clamp(90px, 13vw, 170px) var(--pad); }
+.cast__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 24px); }
+.cast__card {
+  position: relative; border-radius: var(--radius); overflow: hidden; isolation: isolate;
+  background: var(--night-2); border: 1px solid rgba(255,255,255,.1);
+  aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: flex-end;
+  transition: border-color .35s var(--ease);
+}
+.cast__card:hover { border-color: rgba(255,46,136,.45); }
+.cast__img { z-index: 0; transition: transform .65s var(--ease); }
+.cast__card:hover .cast__img { transform: scale(1.06); }
+.cast__card::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(7,3,13,0) 38%, rgba(7,3,13,.9) 100%);
+}
+.cast__body { position: relative; z-index: 2; padding: clamp(16px, 2.4vw, 26px); }
+.cast__where { color: var(--gold); display: block; margin-bottom: 6px; }
+.cast__name { font-family: var(--display); font-size: clamp(22px, 2.6vw, 32px); text-transform: uppercase; line-height: 1; }
+.cast__quote {
+  margin-top: 8px; font-size: 13.5px; font-style: italic; color: rgba(255,255,255,.82);
+  max-height: 0; opacity: 0; overflow: hidden;
+  transition: max-height .45s var(--ease), opacity .45s var(--ease);
+}
+.cast__card:hover .cast__quote { max-height: 80px; opacity: 1; }
+@media (hover: none) { .cast__quote { max-height: none; opacity: 1; } }
+@media (max-width: 980px) { .cast__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .cast__grid { grid-template-columns: 1fr; } .cast__card { aspect-ratio: 3 / 4; } }
 
 /* =================================================================
    REDUCED MOTION
