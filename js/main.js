@@ -307,7 +307,7 @@
     };
     const close = () => {
       modal.classList.remove("is-open"); modal.setAttribute("aria-hidden", "true");
-      slot.innerHTML = ""; document.body.style.overflow = ""; lenis?.start(); last?.focus();
+      slot.innerHTML = ""; document.body.style.overflow = ""; lenis?.start(); last?.focus?.({ preventScroll: true });
     };
     $$("[data-open-trailer]").forEach((b) => b.addEventListener("click", open));
     $$("[data-close-trailer]").forEach((b) => b.addEventListener("click", close));
@@ -486,7 +486,7 @@
     };
     const close = () => {
       root.classList.remove("is-open"); root.setAttribute("aria-hidden", "true");
-      lenis?.start(); lastFocus?.focus?.();
+      lenis?.start(); lastFocus?.focus?.({ preventScroll: true });
     };
     input.addEventListener("input", () => {
       const q = input.value.trim().toLowerCase();
@@ -543,7 +543,7 @@
     };
     const close = () => {
       root.classList.remove("is-open"); root.setAttribute("aria-hidden", "true");
-      lenis?.start(); lastFocus?.focus?.();
+      lenis?.start(); lastFocus?.focus?.({ preventScroll: true });
     };
     $("#colophonBtn")?.addEventListener("click", openNotes);
     $$("[data-close-notes]").forEach((el) => el.addEventListener("click", close));
@@ -664,19 +664,21 @@
         col = mix(col, sunc, core * sunFade);
         col += vec3(1.0,0.4,0.45) * exp(-rs*3.2) * 0.5 * sunFade;
 
-        // MOON — rises as night falls
+        // MOON — rises to sit centered behind the wordmark, like the day sun
         float moonFade = smoothstep(0.42, 0.8, u);
-        vec2 mc = vec2(0.64 + u_mouse.x*0.02, 0.32 + u*0.4 + u_mouse.y*0.015);
+        vec2 mc = vec2(0.5 + u_mouse.x*0.02, 0.16 + u*0.48 + u_mouse.y*0.015);
         vec2 dm = uv - mc; dm.x *= aspect; float rm = length(dm);
-        float mr = 0.15;
-        float moonCore = smoothstep(mr, mr-0.006, rm);
+        float mr = 0.23;
+        float moonCore = smoothstep(mr, mr-0.005, rm);
         float z = sqrt(max(0.0, 1.0 - (rm/mr)*(rm/mr)));
         vec3 mn = normalize(vec3(dm/mr, z + 0.0001));
-        float lit = clamp(0.14 + 0.95*dot(mn, normalize(vec3(-0.45,0.55,0.7))), 0.0, 1.0);
-        float craters = smoothstep(0.56, 0.5, noise(uv*42.0)) * 0.08;
-        vec3 moonCol = vec3(0.9,0.92,1.0) * lit - craters;
+        float lit = clamp(0.12 + 0.95*dot(mn, normalize(vec3(-0.45,0.55,0.7))), 0.0, 1.0);
+        float mare = fbm(dm/mr*2.6 + 4.7);                       // dark lunar seas
+        float craters = smoothstep(0.56, 0.5, noise(dm/mr*9.0 + 12.3)) * 0.07;
+        vec3 moonCol = vec3(0.93,0.95,1.0) * lit;
+        moonCol *= 1.0 - 0.22*smoothstep(0.48, 0.66, mare) - craters;
         col = mix(col, moonCol, moonCore * moonFade);
-        col += vec3(0.65,0.78,1.0) * exp(-rm*4.0) * 0.4 * moonFade;
+        col += vec3(0.65,0.78,1.0) * exp(-rm*3.0) * 0.45 * moonFade;
 
         // OCEAN — horizon band with a specular streak under the active body
         float horizon = 0.32;
@@ -705,7 +707,31 @@
         float star = step(0.986, rnd) * smoothstep(0.36, 0.0, length(fp));
         col += star * vec3(1.0) * (0.45 + 0.55*sin(u_time*3.0 + rnd*40.0)) * smoothstep(0.45,1.0,uv.y) * (0.35 + u*1.2);
 
-        // distant lightning (JS-driven impulse, night only)
+        // night-only diamond glint stars (cross flare)
+        vec2 gv = uv * vec2(26.0, 17.0);
+        float grnd = hash(floor(gv) + 31.7);
+        vec2 gp = fract(gv) - 0.5;
+        float glintSel = step(0.93, grnd);
+        float tw2 = 0.45 + 0.55*sin(u_time*2.2 + grnd*80.0);
+        float crossA = max(0.0, 1.0 - 16.0*abs(gp.x)) * max(0.0, 1.0 - 3.5*abs(gp.y));
+        float crossB = max(0.0, 1.0 - 16.0*abs(gp.y)) * max(0.0, 1.0 - 3.5*abs(gp.x));
+        col += vec3(0.9,0.95,1.0) * glintSel * (crossA + crossB) * tw2 * u * smoothstep(0.36, 0.6, uv.y) * 0.7;
+
+        // shooting star (night only, every few seconds)
+        float scyc = floor(u_time / 6.0);
+        float sprg = fract(u_time / 6.0);
+        float sr1 = hash(vec2(scyc, 1.0));
+        float sr2 = hash(vec2(scyc, 7.0));
+        float appear = step(0.3, sr1);
+        vec2 P = vec2(uv.x*aspect, uv.y);
+        vec2 hd = vec2((0.12 + 0.6*sr2)*aspect, 0.96 - 0.2*sr1) + normalize(vec2(0.8, -0.35)) * sprg * 1.1;
+        vec2 dirN = normalize(vec2(0.8, -0.35));
+        vec2 relP = P - hd;
+        float along = clamp(dot(relP, -dirN), 0.0, 0.22);
+        float dline = length(relP + dirN*along);
+        float env = smoothstep(0.0, 0.06, sprg) * smoothstep(0.5, 0.3, sprg);
+        float meteor = exp(-dline*240.0) * exp(-along*14.0) * env * appear;
+        col += vec3(1.0, 0.96, 0.86) * meteor * 1.1 * smoothstep(0.6, 0.9, u);
         col += vec3(0.62,0.7,1.0) * clamp(u_flash, 0.0, 1.0) * smoothstep(0.22, 0.9, uv.y);
 
         col += (hash(uv*u_res.xy + fract(u_time)) - 0.5) * 0.05;
