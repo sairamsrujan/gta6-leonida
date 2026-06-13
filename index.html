@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://images.pexels.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="stylesheet" href="css/styles.css?v=7" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +35,7 @@
       <p class="preloader__over">Grand Theft Auto</p>
       <div class="preloader__logo logo-vi">VI</div>
       <div class="preloader__bar"><span id="preloaderFill"></span></div>
-      <p class="preloader__status"><span id="preloaderPct">0</span>% · ENTERING LEONIDA</p>
+      <p class="preloader__status"><span id="preloaderPct">0</span>% · <span id="preloaderMsg">ENTERING LEONIDA</span></p>
     </div>
   </div>
 
@@ -544,7 +544,7 @@
     </div>
     <div class="footer__bottom">
       <p class="footer__legal">Fan-made concept site — <strong>not affiliated with, authorized or endorsed by Rockstar Games or Take-Two Interactive</strong>. "Grand Theft Auto" and all related marks are trademarks of their respective owners. Game screenshots © Rockstar Games / Take-Two Interactive, from the official press materials. Ambient footage via Pexels. Built as a design tribute.</p>
-      <p class="footer__copy">© 2026 · A Vice City Concept · <button class="footer__colophon" id="colophonBtn">Designed with AI, hand-tuned by a human ↗</button></p>
+      <p class="footer__copy">© 2026 · A Vice City Concept · <button class="footer__colophon" id="colophonBtn">Built with Claude, directed by a human ↗</button></p>
     </div>
   </footer>
 
@@ -574,13 +574,14 @@
     <div class="notes__box">
       <button class="modal__close notes__close" data-close-notes aria-label="Close build notes">&times;</button>
       <p class="meta-label">Build notes · 001</p>
-      <h3 class="notes__title">Designed with AI.<br>Hand-tuned by a human.</h3>
+      <h3 class="notes__title">Built with Claude.<br>Directed by a human.</h3>
+      <p class="notes__process">Vibe-coded with Anthropic's Claude over dozens of iterations — every scene art-directed, critiqued and re-cut by hand until it felt right. Design heuristics drawn from the <em>ui-ux-pro-max</em> skill. No templates, no page builder, no framework.</p>
       <ul class="notes__list">
         <li><b>Motion</b> — GSAP ScrollTrigger · Lenis inertial scroll · pinned scrub scenes</li>
-        <li><b>WebGL</b> — 2 hand-written GLSL shaders (day→night sky w/ ocean reflection · 13,000-particle morph) · Three.js low-poly garage</li>
-        <li><b>Sound</b> — Web Audio synth pad, zero audio files</li>
+        <li><b>WebGL</b> — 3 hand-written GLSL shaders (audio-reactive day→night sky w/ ocean &amp; moon · 13,000-particle morph) · Three.js low-poly garage</li>
+        <li><b>Sound</b> — Web Audio synth pad (zero audio files) that the hero visuals react to live</li>
         <li><b>Type</b> — Anton · Archivo · Inter, split-text masking + decode effects</li>
-        <li><b>Detail</b> — ~74 scroll triggers · custom cursor · magnetic UI · day/night synced to your clock · 0 frameworks</li>
+        <li><b>Detail</b> — ~110 scroll triggers · custom cursor · magnetic UI · day/night synced to your clock · 0 frameworks</li>
       </ul>
       <p class="notes__credit">Game screenshots © Rockstar Games / Take-Two Interactive. Fan tribute — not affiliated. Footage via Pexels.</p>
     </div>
@@ -598,6 +599,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="js/main.js?v=12"></script>
+  <script src="js/main.js?v=15"></script>
 </body>
 </html>

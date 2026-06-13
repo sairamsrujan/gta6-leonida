@@ -29,6 +29,7 @@
   let curtainGo = null;
   let skyCtl = null;     // day/night control (set by setupHeroShader)
   let openNotes = null;  // build-notes opener (set by setupNotes)
+  let audioGetLevel = null; // live synth amplitude 0..1 (set by setupAudio)
   /* Official press screenshots (rockstargames.com), hotlink-verified */
   const TRAIL_IMAGES = [
     "Vice_City_04.00931b7e.jpg", "Jason_Duval_03.aaf481e5.jpg", "Lucia_Caminos_02.f833743a.jpg",
@@ -376,14 +377,15 @@
     function loop() {
       if (!running) return;
       const t = (performance.now() - t0) / 1000;
+      const al = audioGetLevel ? audioGetLevel() : 0;          // music drives the shimmer
       ctx.clearRect(0, 0, W, H);
       ctx.globalCompositeOperation = "lighter";
       for (const pt of pts) {
         const tw = Math.abs(Math.sin(t * (1.4 + pt.v * 9) + pt.p));
-        pt.y -= pt.v * dpr;                                   // slow rise…
+        pt.y -= pt.v * (1 + al * 2.4) * dpr;                  // slow rise (faster with the beat)…
         if (pt.y < pt.oy - 44 * dpr) pt.y = pt.oy;            // …then settle home
         const fade = 1 - Math.min(1, (pt.oy - pt.y) / (46 * dpr));
-        const a = (0.12 + 0.88 * tw) * (0.35 + 0.65 * fade);
+        const a = Math.min(1, (0.12 + 0.88 * tw) * (0.35 + 0.65 * fade) * (1 + al * 1.6));
         const c = pt.hue < 0.45 ? "255,255,255" : pt.hue < 0.8 ? "255,130,205" : "160,235,255";
         ctx.fillStyle = "rgba(" + c + "," + a.toFixed(3) + ")";
         ctx.fillRect(pt.x, pt.y, pt.s, pt.s);
@@ -395,11 +397,11 @@
 
   /* ---------- Text decode/scramble ---------- */
   const SCRAMBLE_CHARS = "█▓▒░<>/\\|VI$#%&";
-  function scrambleText(el, duration = 700) {
+  function scrambleText(el, duration = 700, targetText = null) {
     if (reduceMotion || el.dataset.scrambling) return;
     el.dataset.scrambling = "1";
-    const finalText = el.dataset.finalText || el.textContent;
-    el.dataset.finalText = finalText;
+    const finalText = targetText != null ? targetText : (el.dataset.finalText || el.textContent);
+    if (targetText == null) el.dataset.finalText = finalText;
     const start = performance.now();
     const tick = (now) => {
       const p = Math.min(1, (now - start) / duration);
@@ -597,22 +599,44 @@
     }
   }
 
-  /* ---------- Preloader ---------- */
+  /* ---------- Preloader (cinematic boot) ---------- */
+  const BOOT_MSGS = ["ENTERING LEONIDA", "CALIBRATING NEON", "FLOODING THE CANALS", "SPAWNING TRAFFIC", "TUNING THE RADIO", "WELCOME TO VICE CITY"];
   function runPreloader(onDone) {
-    const pre = $("#preloader"), fill = $("#preloaderFill"), pct = $("#preloaderPct");
+    const pre = $("#preloader"), fill = $("#preloaderFill"), pct = $("#preloaderPct"), msg = $("#preloaderMsg");
     document.body.style.overflow = "hidden"; lenis?.stop();
     const finish = () => {
       pre?.classList.add("is-done"); document.body.style.overflow = ""; lenis?.start();
       onDone(); if (hasGSAP) ScrollTrigger.refresh();
     };
     if (!pre || reduceMotion) { if (fill) fill.style.width = "100%"; if (pct) pct.textContent = "100"; finish(); return; }
-    let p = 0;
+    let p = 0, mi = 0, cyc = null;
+    // glitch a message in: a few scramble frames, then lock the text
+    const setMsg = (text) => {
+      if (!msg) return;
+      let f = 0;
+      const fr = () => {
+        if (f++ < 5) {
+          msg.textContent = text.split("").map((ch) => (ch === " " ? " " : Math.random() < 0.5 ? ch : SCRAMBLE_CHARS[(Math.random() * SCRAMBLE_CHARS.length) | 0])).join("");
+          setTimeout(fr, 45);
+        } else msg.textContent = text;
+      };
+      fr();
+    };
+    cyc = setInterval(() => {
+      mi++;
+      if (mi >= BOOT_MSGS.length - 1 || p >= 100) { clearInterval(cyc); cyc = null; return; }
+      setMsg(BOOT_MSGS[mi]);
+    }, 460);
     const step = () => {
-      p = Math.min(100, p + Math.random() * 18 + 7);
+      p = Math.min(100, p + Math.random() * 15 + 6);
       if (fill) fill.style.width = p + "%";
       if (pct) pct.textContent = Math.floor(p);
-      if (p < 100) setTimeout(step, 130);
-      else setTimeout(finish, 300);
+      if (p < 100) setTimeout(step, 140);
+      else {
+        if (cyc) { clearInterval(cyc); cyc = null; }
+        setMsg("WELCOME TO VICE CITY");
+        setTimeout(finish, 540);
+      }
     };
     step();
   }
@@ -629,7 +653,7 @@
     const VERT = "attribute vec2 p; void main(){ gl_Position = vec4(p,0.0,1.0); }";
     const FRAG = `precision highp float;
       uniform vec2 u_res; uniform float u_time; uniform vec2 u_mouse; uniform float u_scroll;
-      uniform float u_base; uniform float u_flash;
+      uniform float u_base; uniform float u_flash; uniform float u_audio;
       float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453123); }
       float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
         float a=hash(i), b=hash(i+vec2(1.0,0.0)), c=hash(i+vec2(0.0,1.0)), d=hash(i+vec2(1.0,1.0));
@@ -662,7 +686,8 @@
         core *= mix(1.0, bands, bmask);
         vec3 sunc = mix(vec3(1.0,0.95,0.6), vec3(1.0,0.25,0.55), clamp((sc.y-uv.y)*3.0+0.5, 0.0, 1.0));
         col = mix(col, sunc, core * sunFade);
-        col += vec3(1.0,0.4,0.45) * exp(-rs*3.2) * 0.5 * sunFade;
+        col += vec3(1.0,0.4,0.45) * exp(-rs*3.2) * 0.5 * sunFade * (1.0 + u_audio*1.4);
+        col += sunc * exp(-rs*5.0) * core * u_audio * 0.8 * sunFade;   // beat bloom on the disc
 
         // MOON — rises to sit centered behind the wordmark, like the day sun
         float moonFade = smoothstep(0.42, 0.8, u);
@@ -678,7 +703,8 @@
         vec3 moonCol = vec3(0.93,0.95,1.0) * lit;
         moonCol *= 1.0 - 0.22*smoothstep(0.48, 0.66, mare) - craters;
         col = mix(col, moonCol, moonCore * moonFade);
-        col += vec3(0.65,0.78,1.0) * exp(-rm*3.0) * 0.45 * moonFade;
+        col += vec3(0.65,0.78,1.0) * exp(-rm*3.0) * 0.45 * moonFade * (1.0 + u_audio*1.5);
+        col += vec3(0.7,0.82,1.0) * exp(-rm*5.0) * moonCore * u_audio * 0.7 * moonFade;
 
         // OCEAN — horizon band with a specular streak under the active body
         float horizon = 0.32;
@@ -747,7 +773,7 @@
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = { res: gl.getUniformLocation(prog, "u_res"), time: gl.getUniformLocation(prog, "u_time"), mouse: gl.getUniformLocation(prog, "u_mouse"), scroll: gl.getUniformLocation(prog, "u_scroll"), base: gl.getUniformLocation(prog, "u_base"), flash: gl.getUniformLocation(prog, "u_flash") };
+    const U = { res: gl.getUniformLocation(prog, "u_res"), time: gl.getUniformLocation(prog, "u_time"), mouse: gl.getUniformLocation(prog, "u_mouse"), scroll: gl.getUniformLocation(prog, "u_scroll"), base: gl.getUniformLocation(prog, "u_base"), flash: gl.getUniformLocation(prog, "u_flash"), audio: gl.getUniformLocation(prog, "u_audio") };
 
     html.classList.add("webgl");
     let mx = 0, my = 0, scrollP = 0, running = true, flashV = 0;
@@ -791,6 +817,7 @@
       gl.uniform1f(U.base, baseObj.v);
       flashV *= 0.88;
       gl.uniform1f(U.flash, flashV);
+      gl.uniform1f(U.audio, audioGetLevel ? audioGetLevel() : 0.0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       requestAnimationFrame(loop);
     }
@@ -1097,6 +1124,19 @@
         const g = ctx.createGain(); g.gain.value = i === 0 ? 0.16 : 0.09; o.connect(g); g.connect(filter); o.start();
       });
       const breath = ctx.createOscillator(); breath.frequency.value = 0.08; const bg = ctx.createGain(); bg.gain.value = 0.04; breath.connect(bg); bg.connect(master.gain); breath.start();
+      // analyser tap for audio-reactive visuals
+      const analyser = ctx.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.82;
+      master.connect(analyser);
+      const freq = new Uint8Array(analyser.frequencyBinCount);
+      let lvl = 0;
+      audioGetLevel = () => {
+        if (!playing) { lvl *= 0.9; return lvl; }
+        analyser.getByteFrequencyData(freq);
+        let s = 0; for (let i = 2; i < 40; i++) s += freq[i];   // low/mid energy of the pad
+        const raw = Math.min(1, (s / 38) / 150);
+        lvl += (raw - lvl) * 0.25;
+        return lvl;
+      };
     };
     btn.addEventListener("click", () => {
       if (!ctx) build();

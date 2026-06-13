@@ -1248,7 +1248,9 @@ html.no-motion .snap { scroll-snap-align: start; }
   box-shadow: 0 40px 100px rgba(0,0,0,.7); animation: popIn .3s var(--ease);
 }
 .notes__close { top: 14px; right: 14px; position: absolute; }
-.notes__title { font-family: var(--display); font-size: clamp(26px, 4vw, 40px); text-transform: uppercase; line-height: 1.02; margin: 12px 0 20px; }
+.notes__title { font-family: var(--display); font-size: clamp(26px, 4vw, 40px); text-transform: uppercase; line-height: 1.02; margin: 12px 0 14px; }
+.notes__process { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+.notes__process em { color: var(--cyan); font-style: normal; }
 .notes__list { display: grid; gap: 12px; margin-bottom: 22px; }
 .notes__list li { color: var(--muted); font-size: 14px; line-height: 1.55; padding-left: 18px; position: relative; }
 .notes__list li::before { content: "→"; position: absolute; left: 0; color: var(--pink); }
@@ -1274,6 +1276,32 @@ html.no-motion .snap { scroll-snap-align: start; }
 
 /* Countdown humanizer */
 .countdown__human { text-align: center; margin-top: 10px; display: block; color: var(--muted-2); }
+
+/* =================================================================
+   INTERACTION-STATE POLISH (ui-ux-pro-max heuristics)
+   ================================================================= */
+/* tactile press feedback on all primary controls */
+.btn:active { transform: translateY(-1px) scale(.985); }
+.nav__cta:active, .edition__btn:active, .palette__list li:active { transform: scale(.97); }
+.audio-toggle:active, .to-top:active, .nav__kbd:active { transform: scale(.94); }
+/* crisp, consistent focus ring */
+.btn:focus-visible, .nav__cta:focus-visible, .nav__link:focus-visible,
+.audio-toggle:focus-visible, .nav__kbd:focus-visible, .hud a:focus-visible,
+.footer__colophon:focus-visible, .palette__input:focus-visible {
+  outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 8px;
+}
+/* live "now playing" ring while the synth is on */
+.audio-toggle[aria-pressed="true"] {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 1px rgba(255,46,136,.4), 0 0 26px rgba(255,46,136,.28);
+}
+/* link underline grow on hover (nav) — premium micro-detail */
+.footer__nav a { position: relative; }
+.footer__nav a::after {
+  content: ""; position: absolute; left: 0; right: 100%; bottom: -3px; height: 1px;
+  background: var(--sunset); transition: right .3s var(--ease);
+}
+.footer__nav a:hover::after { right: 0; }
 
 /* =================================================================
    ROCKSTAR DNA: pull-quotes, place card, quote interstitial, cast
