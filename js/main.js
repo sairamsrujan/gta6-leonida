@@ -803,7 +803,7 @@
       }, 8000 + Math.random() * 12000);
     })();
     window.addEventListener("pointermove", (e) => { mx = (e.clientX / innerWidth - 0.5) * 2; my = (e.clientY / innerHeight - 0.5) * 2; }, { passive: true });
-    const resize = () => { const dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = canvas.clientWidth * dpr; canvas.height = canvas.clientHeight * dpr; gl.viewport(0, 0, canvas.width, canvas.height); };
+    const resize = () => { const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2); canvas.width = canvas.clientWidth * dpr; canvas.height = canvas.clientHeight * dpr; gl.viewport(0, 0, canvas.width, canvas.height); };
     resize(); window.addEventListener("resize", resize);
     ScrollTrigger.create({ trigger: "#hero", start: "top top", end: "+=110%", onUpdate: (self) => (scrollP = self.progress) });
     new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) requestAnimationFrame(loop); }, { threshold: 0 }).observe(document.getElementById("hero"));
@@ -831,13 +831,13 @@
     if (!canvas) return;
     const T = window.THREE;
     let renderer;
-    try { renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true }); } catch (e) { return; }
-    const DPR = Math.min(window.devicePixelRatio || 1, 2);
+    try { renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: !isMobile }); } catch (e) { return; }
+    const DPR = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
     renderer.setPixelRatio(DPR);
     const scene = new T.Scene();
     const camera = new T.PerspectiveCamera(50, 1, 0.1, 100); camera.position.z = 5;
 
-    const N = 13000;
+    const N = isMobile ? 5000 : 13000;
     const sphere = new Float32Array(N * 3);
     for (let i = 0; i < N; i++) {
       const phi = Math.acos(1 - 2 * (i + 0.5) / N);
@@ -933,7 +933,7 @@
     const T = window.THREE;
     let renderer;
     try { renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true }); } catch (e) { return; }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
     const scene = new T.Scene();
     const camera = new T.PerspectiveCamera(42, 1, 0.1, 100); camera.position.set(0, 1.5, 6.5); camera.lookAt(0, 0.35, 0);
 
@@ -1063,7 +1063,8 @@
     const vids = $$("video.media-video");
     if (!vids.length) return;
     const saveData = navigator.connection && navigator.connection.saveData;
-    if (!motion || reduceMotion || saveData) { vids.forEach((v) => v.remove()); return; }
+    // On phones, keep the (gorgeous) poster stills — skip heavy autoplay video for perf + data.
+    if (!motion || reduceMotion || saveData || isMobile) { vids.forEach((v) => v.remove()); return; }
 
     const tryPlay = (v) => {
       v.muted = true; // the muted attribute alone doesn't satisfy autoplay policy after a dynamic src set

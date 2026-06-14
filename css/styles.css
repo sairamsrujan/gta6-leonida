@@ -1376,6 +1376,51 @@ html.no-motion .snap { scroll-snap-align: start; }
 @media (max-width: 560px) { .cast__grid { grid-template-columns: 1fr; } .cast__card { aspect-ratio: 3 / 4; } }
 
 /* =================================================================
+   MOBILE / TABLET POLISH
+   ================================================================= */
+html { overflow-x: hidden; }              /* safety net (body already clips) */
+* { -webkit-tap-highlight-color: transparent; }
+
+/* iPad portrait: keep the cast/features readable two-up, ease editions */
+@media (max-width: 1024px) {
+  .editions__grid { gap: 16px; }
+}
+
+@media (max-width: 760px) {
+  /* tighter vertical rhythm so phones aren't all whitespace */
+  .countdown, .trailer, .story, .world, .features, .gallery,
+  .editions, .preorder, .cast, .faq, .stack {
+    padding-top: clamp(54px, 14vw, 92px) !important;
+    padding-bottom: clamp(54px, 14vw, 92px) !important;
+  }
+  .section-head { margin-bottom: clamp(32px, 9vw, 56px); }
+  .hero__pin { padding-top: 92px; }
+
+  /* full-bleed interstitials scale down */
+  .place, .quotefull { min-height: 60vh; }
+  .place__title { font-size: clamp(40px, 13vw, 72px); }
+  .quotefull__text { font-size: clamp(25px, 7.4vw, 46px); }
+  .char__quote { font-size: 16px; }
+
+  /* sticky stack a touch shorter; comfortable tap room on cards/buttons */
+  .stack__card { min-height: 46vh; top: 8vh; }
+  .editions__grid { gap: 18px; }
+  .btn { padding: 16px 30px; }            /* ≥44px tap target */
+  .faq__item summary { padding: 20px 18px; }
+
+  /* the audio toggle + back-to-top shouldn't crowd thumbs */
+  .audio-toggle { left: 14px; bottom: 14px; }
+  .to-top { right: 14px; bottom: 14px; }
+}
+
+/* very small phones */
+@media (max-width: 380px) {
+  .hero__actions { width: 100%; }
+  .hero__actions .btn { width: 100%; justify-content: center; }
+  .countdown__grid { gap: 8px; }
+}
+
+/* =================================================================
    REDUCED MOTION
    ================================================================= */
 @media (prefers-reduced-motion: reduce) {
