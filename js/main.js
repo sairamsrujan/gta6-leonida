@@ -24,6 +24,7 @@
 
   const TRAILER_ID = "QdBZY2fkU-0";                       // GTA VI Trailer 1 (verified)
   const LAUNCH = new Date("2026-11-19T00:00:00-05:00");   // worldwide launch
+  const PREORDER = new Date("2026-06-25T00:00:00-05:00"); // pre-orders open (Rockstar, June 2026)
   const clamp = (min, max, v) => Math.min(max, Math.max(min, v));
 
   let curtainGo = null;
@@ -32,11 +33,11 @@
   let audioGetLevel = null; // live synth amplitude 0..1 (set by setupAudio)
   /* Official press screenshots (rockstargames.com), hotlink-verified */
   const TRAIL_IMAGES = [
-    "Vice_City_04.00931b7e.jpg", "Jason_Duval_03.aaf481e5.jpg", "Lucia_Caminos_02.f833743a.jpg",
-    "Leonida_Keys_04.ef02d8b3.jpg", "Port_Gellhorn_02.fef56516.jpg", "Ambrosia_02.ec311051.jpg",
-    "Mount_Kalaga_National_Park_02.ec9a34c4.jpg", "Grassrivers_04.375357e4.jpg", "Vice_City_07.c1ec0b18.jpg",
-    "Real_Dimez_01.c74db009.jpg", "Boobie_Ike_01.8aee3bef.jpg", "Brian_Heder_01.10393e61.jpg",
-  ].map((f) => `https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2F${f}&w=640&q=75`);
+    "Vice_City_04.06evqutgh7624.jpg", "Jason_Duval_03.0-1vum7x-3vtp.jpg", "Lucia_Caminos_02.16n.5umvlu_48.jpg",
+    "Leonida_Keys_04.0hce1rw1s8pd9.jpg", "Port_Gellhorn_02.00e7cz6lwrup-.jpg", "Ambrosia_02.0wtqs05ozl.ym.jpg",
+    "Mount_Kalaga_National_Park_02.0f24dhopdprvx.jpg", "Grassrivers_04.01ckpqbhxyz76.jpg", "Vice_City_07.0b3mhak4k78oh.jpg",
+    "Real_Dimez_01.0djwwboo8-glx.jpg", "Boobie_Ike_01.0-wji2pg5anfs.jpg", "Brian_Heder_01.0r.ute88os9k-.jpg",
+  ].map((f) => `https://www.rockstargames.com/VI/_next/static/media/${f}?akim=1&imwidth=640`);
 
   /* ---------- Lenis smooth scroll ---------- */
   let lenis = null;
@@ -117,7 +118,11 @@
     const pin = $("#heroPin");
     if (!pin) return;
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: "#hero", start: "top top", end: "+=110%", scrub: true, pin: pin, anticipatePin: 1 },
+      // refreshPriority orders pin refreshes top-to-bottom (hero > world > immerse) so each
+      // pin's start is measured AFTER the pins above it have inserted their spacers. Without it,
+      // a lower pin created earlier mis-measures its start by the height of an upper pin's spacer
+      // and "pops" its content into place. See setupRegions / setupMorph.
+      scrollTrigger: { trigger: "#hero", start: "top top", end: "+=110%", scrub: true, pin: pin, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 3 },
     });
     tl.to('[data-hero="vi"]',     { scale: 1.7, opacity: 0, ease: "none" }, 0)
       .to('[data-hero="content"]',{ yPercent: -14, opacity: 0, ease: "none" }, 0)
@@ -151,7 +156,7 @@
       x: () => -distance(), ease: "none",
       scrollTrigger: {
         trigger: "#world", start: "top top", end: () => "+=" + distance(),
-        pin: pinEl, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
+        pin: pinEl, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 2,
       },
     });
   }
@@ -164,7 +169,7 @@
       gsap.set(card, { transformOrigin: "50% 0%" });
       if (i === cards.length - 1) return;
       gsap.to(card, {
-        scale: 0.9, filter: "brightness(0.65)", ease: "none",
+        scale: 0.94, filter: "brightness(0.86)", ease: "none",   // recede gently — keep the photo readable
         scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top top", scrub: true },
       });
     });
@@ -291,6 +296,69 @@
     };
     tick();
     setInterval(tick, 1000);
+  }
+
+  /* ---------- Pre-order ribbon + June 25 countdown ---------- */
+  function setupPreorder() {
+    try { if (localStorage.getItem("gta6-ribbon") === "off") html.classList.add("ribbon-off"); } catch (e) {}
+    const closeBtn = $("#ribbonClose");
+    closeBtn && closeBtn.addEventListener("click", () => {
+      html.classList.add("ribbon-off");
+      try { localStorage.setItem("gta6-ribbon", "off"); } catch (e) {}
+      if (hasGSAP) ScrollTrigger.refresh();
+    });
+    const rc = $("#ribbonCount");
+    const pc = { d: $("#pcDays"), h: $("#pcHours"), m: $("#pcMins"), s: $("#pcSecs") };
+    if (!rc && !pc.d) return;
+    const tick = () => {
+      const diff = PREORDER - Date.now();
+      if (diff <= 0) {
+        if (rc) rc.textContent = "Available now";
+        if (pc.d) { pc.d.textContent = pc.h.textContent = pc.m.textContent = pc.s.textContent = "00"; }
+        return;
+      }
+      const s = Math.floor(diff / 1000);
+      const dd = Math.floor(s / 86400), hh = Math.floor((s % 86400) / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
+      if (rc) rc.textContent = dd + "d " + hh + "h " + mm + "m " + ss + "s";
+      if (pc.d) {
+        pc.d.textContent = String(dd).padStart(2, "0"); pc.h.textContent = String(hh).padStart(2, "0");
+        pc.m.textContent = String(mm).padStart(2, "0"); pc.s.textContent = String(ss).padStart(2, "0");
+      }
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  /* ---------- Lightbox (gallery screenshots + wallpapers) ---------- */
+  function setupLightbox() {
+    const lb = $("#lightbox"), img = $("#lbImg"), cap = $("#lbCap"), open = $("#lbOpen");
+    if (!lb || !img) return;
+    const figs = $$("#gallery .shot, #wallpapers .wall").filter((f) => f.querySelector("img"));
+    if (!figs.length) return;
+    const items = figs.map((f) => f.querySelector("img"));
+    let idx = 0;
+    const hi = (src) => src.replace(/imwidth=\d+/, "imwidth=2560");
+    const labelOf = (f) => { const c = f.querySelector("figcaption"); return c ? c.textContent.trim() : ""; };
+    const show = (i) => {
+      idx = (i + items.length) % items.length;
+      const full = hi(items[idx].getAttribute("src"));
+      img.src = full; img.alt = items[idx].alt || "";
+      if (cap) cap.textContent = labelOf(figs[idx]);
+      if (open) open.href = full;
+    };
+    const openLb = (i) => { show(i); lb.classList.add("is-open"); lb.setAttribute("aria-hidden", "false"); lenis && lenis.stop(); };
+    const closeLb = () => { lb.classList.remove("is-open"); lb.setAttribute("aria-hidden", "true"); lenis && lenis.start(); };
+    figs.forEach((f, i) => f.addEventListener("click", (e) => { e.preventDefault(); openLb(i); }));
+    $("#lbClose") && $("#lbClose").addEventListener("click", closeLb);
+    $("#lbPrev") && $("#lbPrev").addEventListener("click", (e) => { e.stopPropagation(); show(idx - 1); });
+    $("#lbNext") && $("#lbNext").addEventListener("click", (e) => { e.stopPropagation(); show(idx + 1); });
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLb();
+      else if (e.key === "ArrowLeft") show(idx - 1);
+      else if (e.key === "ArrowRight") show(idx + 1);
+    });
   }
 
   /* ---------- Trailer modal ---------- */
@@ -659,19 +727,37 @@
         float a=hash(i), b=hash(i+vec2(1.0,0.0)), c=hash(i+vec2(0.0,1.0)), d=hash(i+vec2(1.0,1.0));
         return mix(mix(a,b,f.x), mix(c,d,f.x), f.y); }
       float fbm(vec2 p){ float v=0.0,a=0.5; for(int i=0;i<5;i++){ v+=a*noise(p); p*=2.02; a*=0.5; } return v; }
+      // Sea-surface height in world-plane coords: two CROSSING swells (2D interference, not flat
+      // stripes) + organic chop, all rolling toward the viewer over time.
+      float seaH(vec2 w, float t){
+        w.y -= t * 0.55;
+        float h = 0.0;
+        h += sin(w.y*2.0 + w.x*0.7 + t*0.20) * 0.50;
+        h += sin(w.y*3.1 - w.x*1.3 - t*0.30) * 0.32;
+        h += noise(w*1.6 + vec2(0.0,   -t*0.5)) * 0.70;
+        h += noise(w*3.4 + vec2(t*0.3,  -t*0.8)) * 0.36;
+        return h;
+      }
+      // Lunar relief height field (regolith + crater bumps) for normal-mapped shading.
+      float moonH(vec2 p){ return noise(p) + 0.5*noise(p*2.3 + 4.1); }
+      // Sky colour at a given vertical coord — factored out so the ocean can REFLECT it.
+      vec3 skyAt(float y, float u){
+        vec3 day = mix(vec3(0.07,0.03,0.16), vec3(0.45,0.08,0.34), smoothstep(0.0,0.62,y));
+        day = mix(day, vec3(1.0,0.42,0.20), smoothstep(0.52,0.9,y));
+        day = mix(day, vec3(1.0,0.84,0.45), smoothstep(0.84,1.0,y));
+        vec3 night = mix(vec3(0.015,0.02,0.06), vec3(0.05,0.05,0.14), smoothstep(0.0,0.6,y));
+        night = mix(night, vec3(0.09,0.09,0.26), smoothstep(0.55,0.92,y));
+        night = mix(night, vec3(0.18,0.14,0.36), smoothstep(0.88,1.0,y));
+        return mix(day, night, smoothstep(0.1, 0.8, u));
+      }
       void main(){
         vec2 uv = gl_FragCoord.xy / u_res.xy;
         float aspect = u_res.x / u_res.y;
+        // Day -> night driven by scroll: sun greets you at the top, sinks as you scroll, moon rises.
         float u = clamp(u_base + u_scroll * (1.0 - u_base), 0.0, 1.0);
 
-        // sky: warm day -> cool night
-        vec3 day = mix(vec3(0.07,0.03,0.16), vec3(0.45,0.08,0.34), smoothstep(0.0,0.62,uv.y));
-        day = mix(day, vec3(1.0,0.42,0.20), smoothstep(0.52,0.9,uv.y));
-        day = mix(day, vec3(1.0,0.84,0.45), smoothstep(0.84,1.0,uv.y));
-        vec3 night = mix(vec3(0.015,0.02,0.06), vec3(0.05,0.05,0.14), smoothstep(0.0,0.6,uv.y));
-        night = mix(night, vec3(0.09,0.09,0.26), smoothstep(0.55,0.92,uv.y));
-        night = mix(night, vec3(0.18,0.14,0.36), smoothstep(0.88,1.0,uv.y));
-        vec3 col = mix(day, night, smoothstep(0.1, 0.8, u));
+        // sky: warm day -> cool night (factored into skyAt so the ocean can reflect it)
+        vec3 col = skyAt(uv.y, u);
 
         float h = fbm(vec2(uv.x*3.0 + u_time*0.05, uv.y*3.0 - u_time*0.02));
         col += vec3(0.5,0.2,0.35) * h * 0.10 * smoothstep(0.3,1.0,uv.y) * (1.0 - u*0.75);
@@ -689,42 +775,83 @@
         col += vec3(1.0,0.4,0.45) * exp(-rs*3.2) * 0.5 * sunFade * (1.0 + u_audio*1.4);
         col += sunc * exp(-rs*5.0) * core * u_audio * 0.8 * sunFade;   // beat bloom on the disc
 
-        // MOON — rises to sit centered behind the wordmark, like the day sun
+        // MOON — premium full moon: maria, bump-lit craters, ray system, limb darkening, corona
         float moonFade = smoothstep(0.42, 0.8, u);
         vec2 mc = vec2(0.5 + u_mouse.x*0.02, 0.16 + u*0.48 + u_mouse.y*0.015);
         vec2 dm = uv - mc; dm.x *= aspect; float rm = length(dm);
         float mr = 0.23;
-        float moonCore = smoothstep(mr, mr-0.005, rm);
-        float z = sqrt(max(0.0, 1.0 - (rm/mr)*(rm/mr)));
-        vec3 mn = normalize(vec3(dm/mr, z + 0.0001));
-        float lit = clamp(0.12 + 0.95*dot(mn, normalize(vec3(-0.45,0.55,0.7))), 0.0, 1.0);
-        float mare = fbm(dm/mr*2.6 + 4.7);                       // dark lunar seas
-        float craters = smoothstep(0.56, 0.5, noise(dm/mr*9.0 + 12.3)) * 0.07;
-        vec3 moonCol = vec3(0.93,0.95,1.0) * lit;
-        moonCol *= 1.0 - 0.22*smoothstep(0.48, 0.66, mare) - craters;
-        col = mix(col, moonCol, moonCore * moonFade);
-        col += vec3(0.65,0.78,1.0) * exp(-rm*3.0) * 0.45 * moonFade * (1.0 + u_audio*1.5);
-        col += vec3(0.7,0.82,1.0) * exp(-rm*5.0) * moonCore * u_audio * 0.7 * moonFade;
+        vec2 nd = dm / mr;                                   // disc space, |nd|<1 inside
+        float r2 = dot(nd, nd);
+        float disc = smoothstep(1.0, 0.975, sqrt(r2));       // crisp anti-aliased rim
+        float zc = sqrt(max(0.0, 1.0 - r2));                 // sphere normal z
+        // crater / regolith relief, shaded by a grazing light so craters read in 3D
+        vec2 rp = nd * 5.0 + 9.0;
+        float Hm  = moonH(rp);
+        float Hmx = moonH(rp + vec2(0.05, 0.0)) - Hm;
+        float Hmy = moonH(rp + vec2(0.0, 0.05)) - Hm;
+        vec3 Nm = normalize(vec3(-Hmx * 7.0, -Hmy * 7.0, 1.0));
+        float relief = clamp(dot(Nm, normalize(vec3(-0.4, 0.5, 0.8))), 0.0, 1.0);
+        // maria (dark basaltic seas) over bright highlands
+        float maria = smoothstep(0.5, 0.82, moonH(nd * 1.55 + 21.0));
+        float albedo = 0.96 - 0.44 * maria + (Hm - 0.7) * 0.16;
+        float limb = mix(0.74, 1.0, zc);                     // limb darkening
+        vec3 base = mix(vec3(0.80,0.83,0.94), vec3(0.93,0.95,1.0), 1.0 - maria);
+        vec3 moonCol = base * albedo * limb * (0.60 + 0.55 * relief);
+        // Tycho-style ray crater: bright core + radial rays
+        vec2 ty = nd - vec2(-0.22, -0.46); float tyd = length(ty);
+        float rays = pow(max(0.0, sin(atan(ty.y, ty.x) * 15.0) * 0.5 + 0.5), 5.0) * exp(-tyd * 3.2) * smoothstep(0.03, 0.26, tyd);
+        moonCol += vec3(0.92,0.94,1.0) * (exp(-tyd * 17.0) * 0.55 + rays * 0.28);
+        // cool atmospheric rim light
+        moonCol += vec3(0.55,0.70,1.0) * pow(1.0 - zc, 3.5) * 0.32;
+        col = mix(col, moonCol, disc * moonFade);
+        // layered corona / halo
+        col += vec3(0.50,0.64,1.0) * exp(-rm * 3.0) * 0.42 * moonFade * (1.0 + u_audio * 1.1);
+        col += vec3(0.80,0.88,1.0) * exp(-rm * 7.5) * 0.34 * moonFade;
+        col += vec3(0.92,0.95,1.0) * exp(-rm * 16.0) * disc * u_audio * 0.7 * moonFade;
 
-        // OCEAN — horizon band with a specular streak under the active body
+        // OCEAN — ultra-real sea: Fresnel sky reflection + sun/moon specular + crossing-swell chop
         float horizon = 0.32;
-        float wmask = smoothstep(horizon, horizon - 0.008, uv.y);
-        float depth = max(horizon - uv.y, 0.0); // clamp: negative depth makes spread<0 -> exp() -> Inf/NaN wedges
-        vec3 waterDay   = mix(vec3(0.34,0.10,0.24), vec3(0.10,0.04,0.14), clamp(depth*3.2, 0.0, 1.0));
-        vec3 waterNight = mix(vec3(0.04,0.06,0.13), vec3(0.01,0.02,0.05), clamp(depth*3.2, 0.0, 1.0));
-        vec3 waterCol = mix(waterDay, waterNight, smoothstep(0.1, 0.8, u));
-        float rip = noise(vec2(uv.x*120.0, depth*220.0 - u_time*0.9));
-        waterCol += (rip - 0.5) * 0.045;
+        float wmask = smoothstep(horizon, horizon - 0.006, uv.y);
+        float fd = max(horizon - uv.y, 0.0);                 // 0 at horizon -> 0.32 near viewer (clamp avoids NaN)
+        float dist = min(1.0 / (fd + 0.035), 20.0);           // perspective distance (capped: kills horizon moire)
         float nightX = smoothstep(0.42, 0.7, u);
         float bodyX = mix(sc.x, mc.x, nightX);
-        float glow = max(sunFade, moonFade);
-        vec3 streakCol = mix(vec3(1.0,0.5,0.3), vec3(0.6,0.75,1.0), nightX);
-        float spread = 0.0012 + depth * 0.06;
-        float streak = exp(-pow((uv.x - bodyX)*aspect, 2.0) / spread) * exp(-depth*5.5);
-        streak *= (0.5 + 0.5 * step(0.45, fract(rip*3.0 + depth*40.0)));
-        waterCol += streakCol * streak * 0.75 * glow;
+        float glow  = max(sunFade, moonFade);
+        float moonDim = mix(1.0, 0.30, nightX);              // moonlight on water is far dimmer than sunlight
+        // world-plane coords give the waves true 2D structure (not flat horizontal lines)
+        vec2 world = vec2((uv.x - 0.5) * aspect * dist * 0.55, dist);
+        float sh  = seaH(world, u_time);
+        float shx = seaH(world + vec2(0.07, 0.0), u_time) - sh;  // x-slope -> reflection wobble + facet flash
+        float wrelief = smoothstep(-0.6, 1.3, sh);               // wave light/shade
+        float ampl = smoothstep(0.0, 0.05, fd);                  // calm the far sea, churn the near sea
+
+        // 1) REFLECTED SKY — mirror the sky across the horizon, wobbled by the wave slope.
+        //    This is what makes it read as real water: the sea shows the sky back to you.
+        float distort = shx * (0.04 + 0.5 * fd) * ampl;
+        vec3 skyRefl = skyAt(clamp(horizon + fd + distort, 0.0, 1.0), u);
+        // 2) WATER BODY — the colour you see looking INTO the water (deepens toward the viewer)
+        vec3 bodyDay   = mix(vec3(0.10,0.21,0.30), vec3(0.03,0.09,0.17), smoothstep(0.0,0.18,fd));
+        vec3 bodyNight = mix(vec3(0.02,0.035,0.07), vec3(0.004,0.008,0.022), smoothstep(0.0,0.18,fd));
+        vec3 waterBody = mix(bodyDay, bodyNight, nightX);
+        // 3) FRESNEL — water mirrors the sky at the grazing horizon, goes see-through near the viewer.
+        float fres = mix(0.94, 0.10, smoothstep(0.0, 0.26, fd));
+        fres = clamp(fres + shx * 0.22 * ampl, 0.04, 0.98);      // tilted wave facets flash the sky
+        vec3 waterCol = mix(waterBody, skyRefl, fres);
+        waterCol *= 0.72 + 0.4 * wrelief * ampl;                 // crest/trough relief shading
+
+        // SUN / MOON REFLECTION — ONE clean mirrored column directly beneath the body: narrow at the
+        // horizon, widening gently toward the viewer, soft falloff. A slow, gentle vertical shimmer —
+        // NO scattered/rapid glints (deliberately no sparkle term). Just the proper reflection shape.
+        vec3 streakCol = mix(vec3(1.0,0.66,0.40), vec3(0.62,0.72,0.92), nightX);
+        float reflX = bodyX + shx * (0.03 + 0.32 * fd) * ampl;                              // soft wobble
+        float colMask = exp(-pow((uv.x - reflX) * aspect, 2.0) / (0.0016 + fd * 0.085));    // widens toward viewer
+        float ripple  = 0.74 + 0.26 * sin(world.y * 1.5 - u_time * 0.8);                    // slow, gentle shimmer
+        float column  = colMask * exp(-fd * 1.85) * ripple;
+        waterCol += streakCol * column * 1.25 * glow * moonDim;
+
         col = mix(col, waterCol, wmask);
-        col += mix(vec3(1.0,0.45,0.35), vec3(0.5,0.65,1.0), nightX) * exp(-abs(uv.y - horizon)*60.0) * 0.3 * glow;
+        // soft glow line right on the waterline under the body
+        col += streakCol * exp(-abs(uv.y - horizon) * 70.0) * 0.28 * glow * moonDim;
 
         // stars brighten toward night
         vec2 sv = uv * vec2(260.0, 170.0);
@@ -764,7 +891,7 @@
         col *= 1.0 - 0.45*pow(length((uv-0.5)*vec2(aspect,1.0)), 2.2);
         gl_FragColor = vec4(col, 1.0);
       }`;
-    const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+    const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn("hero shader compile error:", gl.getShaderInfoLog(s)); return null; } return s; };
     const vs = make(gl.VERTEX_SHADER, VERT), fs = make(gl.FRAGMENT_SHADER, FRAG);
     if (!vs || !fs) return;
     const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
@@ -778,9 +905,9 @@
     html.classList.add("webgl");
     let mx = 0, my = 0, scrollP = 0, running = true, flashV = 0;
 
-    // time intelligence: visitors arriving at night land on the night sky
-    const hour = new Date().getHours();
-    const baseObj = { v: (hour >= 19 || hour < 6) ? 1 : 0 };
+    // Start on the daytime sun; scrolling scrubs the sky from day -> night (moon rises).
+    // ⌘K "Toggle Day / Night" flips the resting state.
+    const baseObj = { v: 0 };
     skyCtl = {
       get base() { return baseObj.v; },
       toggle() {
@@ -861,8 +988,21 @@
       }
       return a;
     };
-    const vi = fromCanvas((x,W,H)=>{ x.textAlign="center"; x.textBaseline="middle"; x.font='900 210px Impact,"Arial Black",sans-serif'; x.fillText("VI", W/2, H/2+8); }, 512, 320, 4.6, 2.9, 0.28);
-    const city = fromCanvas((x,W,H)=>{ let px=24; while(px<W-24){ const bw=22+Math.random()*48, bh=60+Math.random()*200; x.fillRect(px,H-bh,bw,bh); px+=bw+6+Math.random()*12; } x.fillRect(0,H-26,W,26); }, 660, 340, 5.4, 2.6, 0.5);
+    const vi = fromCanvas((x,W,H)=>{ x.textAlign="center"; x.textBaseline="middle"; x.font='210px Anton,"Arial Narrow",Impact,sans-serif'; x.fillText("VI", W/2, H/2+8); }, 512, 320, 4.6, 2.9, 0.28);
+    // A recognizable Vice City skyline: sun on the horizon + varied buildings + framing palms.
+    const city = fromCanvas((x,W,H)=>{
+      x.beginPath(); x.arc(W*0.5, H*0.56, 74, 0, Math.PI*2); x.fill();          // synthwave sun
+      let px = 34;
+      while (px < W-34) {
+        const bw = 20+Math.random()*46, bh = 80+Math.random()*170;
+        x.fillRect(px, H-bh, bw, bh-30);                                        // tower
+        if (Math.random() > 0.55) x.fillRect(px+bw*0.4, H-bh-16, 3, 16);        // antenna
+        px += bw + 6 + Math.random()*10;
+      }
+      x.fillRect(0, H-30, W, 30);                                               // ground
+      const palm = (cx)=>{ x.fillRect(cx-3, H-158, 6, 128); for(let i=-3;i<=3;i++){ x.save(); x.translate(cx, H-158); x.rotate(i*0.42); x.fillRect(-2,-2,56,5); x.restore(); } };
+      palm(66); palm(W-66);                                                     // framing palms
+    }, 720, 360, 5.6, 2.8, 0.5);
 
     const geo = new T.BufferGeometry();
     geo.setAttribute("position", new T.BufferAttribute(sphere.slice(), 3));
@@ -898,7 +1038,8 @@
         float t = clamp(vY * 0.32 + 0.5, 0.0, 1.0);
         vec3 col = mix(violet, pink, t);
         col = mix(col, orange, smoothstep(0.8, 1.0, t));
-        col = mix(col, cyan, smoothstep(0.55, 1.0, vR) * 0.6);
+        col = mix(col, orange, smoothstep(0.9, 1.0, t) * 0.5);
+        col = mix(col, cyan, smoothstep(0.7, 1.0, vR) * 0.28);   // a touch of cool sparkle, mostly warm
         gl_FragColor = vec4(col, alpha * 0.95);
       }`;
     const mat = new T.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, blending: T.AdditiveBlending });
@@ -908,7 +1049,7 @@
     size(); window.addEventListener("resize", size);
     let mx = 0, my = 0;
     window.addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
-    ScrollTrigger.create({ trigger: "#immerse", start: "top top", end: "+=170%", pin: "#immerse", scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: (s) => (uniforms.uMorph.value = s.progress * 2.0) });
+    ScrollTrigger.create({ trigger: "#immerse", start: "top top", end: "+=170%", pin: "#immerse", scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 1, onUpdate: (s) => (uniforms.uMorph.value = s.progress * 2.0) });
     let running = true, spin = 0;
     new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) { size(); requestAnimationFrame(loop); } }, { threshold: 0 }).observe(document.getElementById("immerse"));
     const t0 = performance.now();
@@ -922,6 +1063,40 @@
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
+  }
+
+  /* ---------- Scroll-scrubbed reel: scrolling drives video.currentTime (rockstargames.com/VI style) ---------- */
+  function setupReel() {
+    const sec = $("#reel"), pin = $("#reelPin"), v = $("#reelVideo");
+    if (!sec || !v) return;
+    const src = v.getAttribute("data-scrub-src");
+    if (!src) return;
+    v.muted = true;
+    let dur = 0, target = 0, raf = 0, running = false, loaded = false;
+    const loadOnce = () => { if (loaded) return; loaded = true; v.src = src; v.load(); };  // lazy: never at boot
+    function tick() {
+      raf = 0;
+      if (!dur || !running) return;
+      const want = Math.max(0.03, Math.min(dur - 0.05, target * dur));
+      const cur = v.currentTime;
+      if (Math.abs(want - cur) > 0.006) {            // lerp toward the scroll target → smooth scrub
+        try { v.currentTime = cur + (want - cur) * 0.22; } catch (e) {}
+        raf = requestAnimationFrame(tick);
+      }
+    }
+    const kick = () => { if (motion && running && dur && !raf) raf = requestAnimationFrame(tick); };
+    v.addEventListener("loadedmetadata", () => { dur = v.duration || 0; try { v.currentTime = 0.04; } catch (e) {} kick(); });
+    if (!motion) {                                    // reduced-motion: load a static first frame when near, no scrub
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) loadOnce(); }, { rootMargin: "200px" }).observe(sec);
+      return;
+    }
+    ScrollTrigger.create({
+      trigger: sec, start: "top top", end: "+=220%", pin: pin, anticipatePin: 1,
+      invalidateOnRefresh: true, refreshPriority: 0,
+      onUpdate: (s) => { target = s.progress; kick(); },
+    });
+    // lazy-load the clip only as the section approaches (never at page boot), then drive the scrub
+    new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) { loadOnce(); v.pause(); kick(); } }, { rootMargin: "300px", threshold: 0 }).observe(sec);
   }
 
   /* ---------- Low-poly 3D car with drag-orbit ---------- */
@@ -1194,25 +1369,11 @@
 
   /* ---------- Lenis-aware section snap ---------- */
   function setupSnap() {
-    if (!motion || isTouch || !lenis) return;
-    const targets = $$("[data-snap]");
-    if (!targets.length) return;
-    let timer = null, locked = false;
-    lenis.on("scroll", () => {
-      if (locked) return;
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        if ($("#trailerModal")?.classList.contains("is-open")) return;
-        if ($("#curtain")?.classList.contains("is-active")) return;
-        const y = window.scrollY;
-        let best = null, bestD = Infinity;
-        targets.forEach((t) => { const top = Math.round(t.getBoundingClientRect().top + y - 72); const dist = Math.abs(top - y); if (dist < bestD) { bestD = dist; best = top; } });
-        if (best !== null && bestD > 6 && bestD < innerHeight * 0.16) {
-          locked = true;
-          lenis.scrollTo(best, { duration: 0.5, onComplete: () => setTimeout(() => (locked = false), 90) });
-        }
-      }, 150);
-    });
+    // Intentionally disabled. The proximity snap hijacked the scroll whenever you
+    // paused within ~16% of a section and yanked the page into alignment — that abrupt
+    // jerk read as "popping" mid-scroll. Lenis inertial scrolling on its own is smoother
+    // and lets the reader stop wherever they like. Kept as a no-op so init() stays stable.
+    return;
   }
 
   /* ---------- Boot ---------- */
@@ -1228,6 +1389,7 @@
     setupHeroShader();
     setupHeroSparkle();
     setupMorph();
+    setupReel();
     setupCar();
     setupRegions();
     setupStack();
@@ -1241,6 +1403,8 @@
     setupVideo();
     setupFaq();
     setupCountdown();
+    setupPreorder();
+    setupLightbox();
     setupTrailer();
     setupSignup();
     setupAudio();

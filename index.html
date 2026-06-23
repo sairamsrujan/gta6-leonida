@@ -24,10 +24,22 @@
   <link rel="preconnect" href="https://images.pexels.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=8" />
+  <link rel="stylesheet" href="css/styles.css?v=16" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Pre-order announcement ribbon (Rockstar: pre-orders open June 25, 2026) ===== -->
+  <div class="ribbon" id="ribbon" role="region" aria-label="Pre-order announcement">
+    <a class="ribbon__link" href="#preorder" data-transition>
+      <span class="ribbon__dot" aria-hidden="true"></span>
+      <strong>Pre-orders open June&nbsp;25</strong>
+      <span class="ribbon__sep" aria-hidden="true">·</span>
+      <span class="ribbon__count" id="ribbonCount" aria-live="off">—</span>
+      <span class="ribbon__cta">Pre-order&nbsp;→</span>
+    </a>
+    <button class="ribbon__close" id="ribbonClose" type="button" aria-label="Dismiss announcement">×</button>
+  </div>
 
   <!-- ===== Preloader ===== -->
   <div class="preloader" id="preloader" aria-hidden="true">
@@ -155,7 +167,7 @@
 
     <!-- ===== Place card: Vice City, USA. ===== -->
     <section class="place" id="place" aria-label="Vice City, USA">
-      <img class="media-img place__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FVice_City_04.00931b7e.jpg&w=1920&q=75" alt="" loading="lazy" onerror="this.remove()" data-parallax data-speed="-0.15" />
+      <img class="media-img place__img" src="https://www.rockstargames.com/VI/_next/static/media/Vice_City_04.06evqutgh7624.jpg?akim=1&imwidth=1920" alt="" loading="lazy" onerror="this.remove()" data-parallax data-speed="-0.15" />
       <div class="place__shade" aria-hidden="true"></div>
       <div class="place__inner">
         <h2 class="place__title" data-split>Vice City, USA.</h2>
@@ -197,7 +209,7 @@
         <h2 class="section-title" data-split>First look at Leonida</h2>
       </div>
       <button class="trailer__poster" data-open-trailer data-reveal data-cursor="play" aria-label="Play the official trailer">
-        <img class="media-img trailer__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FVice_City_02.1c840675.jpg&w=1920&q=75" alt="" loading="lazy" onerror="this.remove()" />
+        <img class="media-img trailer__img" src="https://www.rockstargames.com/VI/_next/static/media/Vice_City_02.0c5.7qx17u9kl.jpg?akim=1&imwidth=1920" alt="" loading="lazy" onerror="this.remove()" />
         <video class="media-video trailer__video" muted loop playsinline preload="none" aria-hidden="true"
           data-video-src="https://videos.pexels.com/video-files/8576767/8576767-hd_1920_1080_30fps.mp4"></video>
         <div class="trailer__poster-bg" data-parallax data-speed="-0.12"></div>
@@ -220,7 +232,7 @@
       <div class="chars">
         <article class="char char--jason" data-reveal data-tilt data-cursor="meet">
           <div class="char__portrait char__portrait--jason">
-            <img class="media-img char__photo" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FJason_Duval_01.6e287338.jpg&w=1280&q=75" alt="Jason" loading="lazy" onerror="this.remove()" />
+            <img class="media-img char__photo" src="https://www.rockstargames.com/VI/_next/static/media/Jason_Duval_01.07m377xeb6jhq.jpg?akim=1&imwidth=1280" alt="Jason" loading="lazy" onerror="this.remove()" />
             <span class="char__initial" aria-hidden="true">J</span>
             <span class="char__tag">↗ Meet Jason</span>
           </div>
@@ -233,7 +245,7 @@
         </article>
         <article class="char char--lucia" data-reveal data-tilt data-cursor="meet">
           <div class="char__portrait char__portrait--lucia">
-            <img class="media-img char__photo" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FLucia_Caminos_01.f5023e0f.jpg&w=1280&q=75" alt="Lucia" loading="lazy" onerror="this.remove()" />
+            <img class="media-img char__photo" src="https://www.rockstargames.com/VI/_next/static/media/Lucia_Caminos_01.0a7yqvewctkfp.jpg?akim=1&imwidth=1280" alt="Lucia" loading="lazy" onerror="this.remove()" />
             <span class="char__initial" aria-hidden="true">L</span>
             <span class="char__tag">↗ Meet Lucia</span>
           </div>
@@ -255,7 +267,7 @@
       </div>
       <div class="cast__grid">
         <article class="cast__card" data-reveal data-tilt data-cursor="meet">
-          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FCal_Hampton_01.86793e65.jpg&w=1280&q=75" alt="Cal Hampton" loading="lazy" onerror="this.remove()" />
+          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/static/media/Cal_Hampton_portrait.179.1dxrk8_d5.jpg?akim=1&imwidth=1280" alt="Cal Hampton" loading="lazy" onerror="this.remove()" />
           <div class="cast__body">
             <span class="meta-label cast__where">— Vice City</span>
             <h3 class="cast__name">Cal Hampton</h3>
@@ -263,7 +275,7 @@
           </div>
         </article>
         <article class="cast__card" data-reveal data-tilt data-cursor="meet">
-          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FBoobie_Ike_01.8aee3bef.jpg&w=1280&q=75" alt="Boobie Ike" loading="lazy" onerror="this.remove()" />
+          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/static/media/Boobie_Ike_portrait.0b-b3v7-sqc-7.jpg?akim=1&imwidth=1280" alt="Boobie Ike" loading="lazy" onerror="this.remove()" />
           <div class="cast__body">
             <span class="meta-label cast__where">— Leonida Keys</span>
             <h3 class="cast__name">Boobie Ike</h3>
@@ -271,7 +283,7 @@
           </div>
         </article>
         <article class="cast__card" data-reveal data-tilt data-cursor="meet">
-          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FDreQuan_Priest_01.10a7473c.jpg&w=1280&q=75" alt="Dre'Quan Priest" loading="lazy" onerror="this.remove()" />
+          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/static/media/DreQuan_Priest_portrait.06zwxhaq3-ul3.jpg?akim=1&imwidth=1280" alt="Dre'Quan Priest" loading="lazy" onerror="this.remove()" />
           <div class="cast__body">
             <span class="meta-label cast__where">— Grassrivers</span>
             <h3 class="cast__name">Dre'Quan Priest</h3>
@@ -279,7 +291,7 @@
           </div>
         </article>
         <article class="cast__card" data-reveal data-tilt data-cursor="meet">
-          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FReal_Dimez_01.c74db009.jpg&w=1280&q=75" alt="Real Dimez" loading="lazy" onerror="this.remove()" />
+          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/static/media/Real_Dimez_portrait.08x5fz2k.zqrd.jpg?akim=1&imwidth=1280" alt="Real Dimez" loading="lazy" onerror="this.remove()" />
           <div class="cast__body">
             <span class="meta-label cast__where">— Port Gellhorn</span>
             <h3 class="cast__name">Real Dimez</h3>
@@ -287,7 +299,7 @@
           </div>
         </article>
         <article class="cast__card" data-reveal data-tilt data-cursor="meet">
-          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FRaul_Bautista_01.b4438643.jpg&w=1280&q=75" alt="Raul Bautista" loading="lazy" onerror="this.remove()" />
+          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/static/media/Raul_Bautista_portrait.01w3r6er0z2t9.jpg?akim=1&imwidth=1280" alt="Raul Bautista" loading="lazy" onerror="this.remove()" />
           <div class="cast__body">
             <span class="meta-label cast__where">— Ambrosia</span>
             <h3 class="cast__name">Raul Bautista</h3>
@@ -295,7 +307,7 @@
           </div>
         </article>
         <article class="cast__card" data-reveal data-tilt data-cursor="meet">
-          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FBrian_Heder_01.10393e61.jpg&w=1280&q=75" alt="Brian Heder" loading="lazy" onerror="this.remove()" />
+          <img class="media-img cast__img" src="https://www.rockstargames.com/VI/_next/static/media/Brian_Heder_01.0r.ute88os9k-.jpg?akim=1&imwidth=1280" alt="Brian Heder" loading="lazy" onerror="this.remove()" />
           <div class="cast__body">
             <span class="meta-label cast__where">— Mount Kalaga</span>
             <h3 class="cast__name">Brian Heder</h3>
@@ -316,34 +328,34 @@
         <div class="regions__viewport">
           <div class="regions__track" id="regionsTrack" data-cursor="drag">
             <article class="region" style="--tint:linear-gradient(160deg,#ff2e88,#7b2ff7)">
-              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FVice_City_01.332891cf.jpg&w=1600&q=75" alt="" loading="lazy" onerror="this.remove()" />
+              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/static/media/Vice_City_01.135x56yoeu.6t.jpg?akim=1&imwidth=1600" alt="" loading="lazy" onerror="this.remove()" />
               <video class="media-video region__video" muted loop playsinline preload="none" aria-hidden="true" data-video-hover
                 data-video-src="https://videos.pexels.com/video-files/8576767/8576767-hd_1920_1080_30fps.mp4"></video>
               <span class="region__no">01</span>
               <div class="region__body"><span class="meta-label region__meta">25.76° N · 80.19° W</span><h3 class="region__name">Vice City</h3><p class="region__desc">Neon, money and bad decisions. A coastal metropolis that glows brighter the later it gets.</p></div>
             </article>
             <article class="region" style="--tint:linear-gradient(160deg,#ff7a1a,#ff2e88)">
-              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FLeonida_Keys_01.1af17390.jpg&w=1600&q=75" alt="" loading="lazy" onerror="this.remove()" />
+              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_01.0zgz7tveur6y8.jpg?akim=1&imwidth=1600" alt="" loading="lazy" onerror="this.remove()" />
               <span class="region__no">02</span>
               <div class="region__body"><span class="meta-label region__meta">24.55° N · 81.78° W</span><h3 class="region__name">Leonida Keys</h3><p class="region__desc">Sun-bleached islands and turquoise water, strung out along the coast like a dare.</p></div>
             </article>
             <article class="region" style="--tint:linear-gradient(160deg,#21e6c1,#0077ff)">
-              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FPort_Gellhorn_01.386c1d6e.jpg&w=1600&q=75" alt="" loading="lazy" onerror="this.remove()" />
+              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/static/media/Port_Gellhorn_01.0fmisvza-5-cq.jpg?akim=1&imwidth=1600" alt="" loading="lazy" onerror="this.remove()" />
               <span class="region__no">03</span>
               <div class="region__body"><span class="meta-label region__meta">27.95° N · 82.45° W</span><h3 class="region__name">Port Gellhorn</h3><p class="region__desc">Industry, freight and rust on the gulf — where the cargo isn't always on the manifest.</p></div>
             </article>
             <article class="region" style="--tint:linear-gradient(160deg,#3bd16f,#0a8f3c)">
-              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FGrassrivers_01.3abae122.jpg&w=1600&q=75" alt="" loading="lazy" onerror="this.remove()" />
+              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/static/media/Grassrivers_01.1096rw4lbjur_.jpg?akim=1&imwidth=1600" alt="" loading="lazy" onerror="this.remove()" />
               <span class="region__no">04</span>
               <div class="region__body"><span class="meta-label region__meta">25.90° N · 81.30° W</span><h3 class="region__name">Grassrivers</h3><p class="region__desc">Endless wetlands. Airboats, alligators and places a body is never found.</p></div>
             </article>
             <article class="region" style="--tint:linear-gradient(160deg,#7b2ff7,#21e6c1)">
-              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FMount_Kalaga_National_Park_01.080f7cf3.jpg&w=1600&q=75" alt="" loading="lazy" onerror="this.remove()" />
+              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/static/media/Mount_Kalaga_National_Park_01.0v5fl0f83hjv_.jpg?akim=1&imwidth=1600" alt="" loading="lazy" onerror="this.remove()" />
               <span class="region__no">05</span>
               <div class="region__body"><span class="meta-label region__meta">30.30° N · 84.30° W</span><h3 class="region__name">Mount Kalaga</h3><p class="region__desc">Backcountry highways and big skies where everyone knows everyone — that's the problem.</p></div>
             </article>
             <article class="region" style="--tint:linear-gradient(160deg,#ffd16b,#ff5e3a)">
-              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FAmbrosia_01.0c8fad88.jpg&w=1600&q=75" alt="" loading="lazy" onerror="this.remove()" />
+              <img class="media-img region__img" src="https://www.rockstargames.com/VI/_next/static/media/Ambrosia_01.0rqphs0gazkm..jpg?akim=1&imwidth=1600" alt="" loading="lazy" onerror="this.remove()" />
               <span class="region__no">06</span>
               <div class="region__body"><span class="meta-label region__meta">29.65° N · 83.10° W</span><h3 class="region__name">Ambrosia</h3><p class="region__desc">Sleepy towns and roadside diners. The kind of quiet that's hiding something.</p></div>
             </article>
@@ -396,6 +408,19 @@
       </div>
     </section>
 
+    <!-- ===== Scroll-scrubbed reel — motion driven by scroll (rockstargames.com/VI style) ===== -->
+    <section class="reel" id="reel" aria-label="Vice City in motion">
+      <div class="reel__pin" id="reelPin">
+        <video class="reel__video" id="reelVideo" muted playsinline preload="none" aria-hidden="true" data-scrub-src="assets/reel.mp4?v=2"></video>
+        <div class="reel__shade" aria-hidden="true"></div>
+        <div class="reel__inner">
+          <span class="section-kicker" data-reveal>In Motion</span>
+          <h2 class="section-title" data-split>Scroll through Leonida</h2>
+          <p class="reel__hint" data-reveal>Scroll — the scene moves with you ↓</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== Sticky stacking chapters ===== -->
     <section class="stack" id="stack">
       <div class="stack__intro">
@@ -404,19 +429,19 @@
       </div>
       <div class="stack__cards" id="stackCards">
         <article class="stack__card" style="--c1:#ff2e88;--c2:#7b2ff7">
-          <img class="media-img stack__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FVice_City_06.34eff5bd.jpg&w=1920&q=75" alt="" loading="lazy" onerror="this.remove()" />
+          <img class="media-img stack__img" src="https://www.rockstargames.com/VI/_next/static/media/Vice_City_06.0_tdmr3u9w84x.jpg?akim=1&imwidth=1920" alt="" loading="lazy" onerror="this.remove()" />
           <video class="media-video stack__video" muted loop playsinline preload="none" aria-hidden="true"
             data-video-src="https://videos.pexels.com/video-files/3554563/3554563-hd_1920_1080_30fps.mp4"></video>
           <span class="stack__index">01</span><h3 class="stack__title">Run the streets</h3><p class="stack__text">Heists, hustles and high-speed getaways. Build an empire one bad decision at a time across Vice City's neon underworld.</p>
         </article>
         <article class="stack__card" style="--c1:#ff7a1a;--c2:#ff2e88">
-          <img class="media-img stack__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FLeonida_Keys_03.f73a61f6.jpg&w=1920&q=75" alt="" loading="lazy" onerror="this.remove()" />
+          <img class="media-img stack__img" src="https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_04.0hce1rw1s8pd9.jpg?akim=1&imwidth=1920" alt="" loading="lazy" onerror="this.remove()" />
           <video class="media-video stack__video" muted loop playsinline preload="none" aria-hidden="true"
             data-video-src="https://videos.pexels.com/video-files/4441056/4441056-hd_1920_1080_25fps.mp4"></video>
           <span class="stack__index">02</span><h3 class="stack__title">Live the high life</h3><p class="stack__text">Beachfront mansions, exotic cars and a wardrobe that turns heads. Spend it faster than you can steal it.</p>
         </article>
         <article class="stack__card" style="--c1:#21e6c1;--c2:#2a6cff">
-          <img class="media-img stack__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FGrassrivers_03.da407d63.jpg&w=1920&q=75" alt="" loading="lazy" onerror="this.remove()" />
+          <img class="media-img stack__img" src="https://www.rockstargames.com/VI/_next/static/media/Grassrivers_03.14cuv-vg9orw4.jpg?akim=1&imwidth=1920" alt="" loading="lazy" onerror="this.remove()" />
           <video class="media-video stack__video" muted loop playsinline preload="none" aria-hidden="true"
             data-video-src="https://videos.pexels.com/video-files/7564759/7564759-hd_1920_1080_24fps.mp4"></video>
           <span class="stack__index">03</span><h3 class="stack__title">Go off the grid</h3><p class="stack__text">Disappear into the Grassrivers, ride the Keys at sunset, or vanish into the backcountry. Leonida is yours to lose.</p>
@@ -436,7 +461,7 @@
 
     <!-- ===== Only in Leonida — quote interstitial ===== -->
     <section class="quotefull" id="onlyleonida" aria-label="Only in Leonida">
-      <img class="media-img quotefull__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FVice_City_09.632112c4.jpg&w=1920&q=75" alt="" loading="lazy" onerror="this.remove()" data-parallax data-speed="-0.12" />
+      <img class="media-img quotefull__img" src="https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_03_landscape.0419q._86ukpt.jpg?akim=1&imwidth=1920" alt="Jason and Lucia" loading="lazy" onerror="this.remove()" data-parallax data-speed="-0.12" />
       <div class="quotefull__shade" aria-hidden="true"></div>
       <div class="quotefull__inner">
         <span class="section-kicker" data-reveal>Only in Leonida</span>
@@ -451,11 +476,29 @@
         <h2 class="section-title" data-split>Postcards from Vice City</h2>
       </div>
       <div class="gallery__grid">
-        <figure class="shot shot--1" data-reveal data-cursor="view"><img class="media-img shot__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FVice_City_03.9b0e117a.jpg&w=1920&q=75" alt="Vice City from above" loading="lazy" onerror="this.remove()" /><figcaption><span class="meta-label">Fig. 01</span>Vice City from above</figcaption></figure>
-        <figure class="shot shot--2" data-reveal data-cursor="view"><img class="media-img shot__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FLeonida_Keys_02.fa5d8dc9.jpg&w=1280&q=75" alt="Life in the Keys" loading="lazy" onerror="this.remove()" /><figcaption><span class="meta-label">Fig. 02</span>Life in the Keys</figcaption></figure>
-        <figure class="shot shot--3" data-reveal data-cursor="view"><img class="media-img shot__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FVice_City_05.e8171acb.jpg&w=1280&q=75" alt="Vice Beach" loading="lazy" onerror="this.remove()" /><figcaption><span class="meta-label">Fig. 03</span>Vice Beach</figcaption></figure>
-        <figure class="shot shot--4" data-reveal data-cursor="view"><img class="media-img shot__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FGrassrivers_02.9d9c5cbf.jpg&w=1440&q=75" alt="Out in Grassrivers" loading="lazy" onerror="this.remove()" /><figcaption><span class="meta-label">Fig. 04</span>Out in Grassrivers</figcaption></figure>
-        <figure class="shot shot--5" data-reveal data-cursor="view"><img class="media-img shot__img" src="https://www.rockstargames.com/VI/_next/image?url=%2FVI%2F_next%2Fstatic%2Fmedia%2FVice_City_08.a5c9c85d.jpg&w=1440&q=75" alt="Downtown, after midnight" loading="lazy" onerror="this.remove()" /><figcaption><span class="meta-label">Fig. 05</span>Downtown, after midnight</figcaption></figure>
+        <figure class="shot shot--1" data-reveal data-cursor="view"><img class="media-img shot__img" src="https://www.rockstargames.com/VI/_next/static/media/Mount_Kalaga_National_Park_02.0f24dhopdprvx.jpg?akim=1&imwidth=1920" alt="Vice City from above" loading="lazy" onerror="this.remove()" /><figcaption><span class="meta-label">Fig. 01</span>Vice City from above</figcaption></figure>
+        <figure class="shot shot--2" data-reveal data-cursor="view"><img class="media-img shot__img" src="https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_05.0yerhvjhto-h..jpg?akim=1&imwidth=1280" alt="Life in the Keys" loading="lazy" onerror="this.remove()" /><figcaption><span class="meta-label">Fig. 02</span>Life in the Keys</figcaption></figure>
+        <figure class="shot shot--3" data-reveal data-cursor="view"><img class="media-img shot__img" src="https://www.rockstargames.com/VI/_next/static/media/Ambrosia_02.0wtqs05ozl.ym.jpg?akim=1&imwidth=1280" alt="Vice Beach" loading="lazy" onerror="this.remove()" /><figcaption><span class="meta-label">Fig. 03</span>Vice Beach</figcaption></figure>
+        <figure class="shot shot--4" data-reveal data-cursor="view"><img class="media-img shot__img" src="https://www.rockstargames.com/VI/_next/static/media/Grassrivers_02.0teqs5xe2pem1.jpg?akim=1&imwidth=1440" alt="Out in Grassrivers" loading="lazy" onerror="this.remove()" /><figcaption><span class="meta-label">Fig. 04</span>Out in Grassrivers</figcaption></figure>
+        <figure class="shot shot--5" data-reveal data-cursor="view"><img class="media-img shot__img" src="https://www.rockstargames.com/VI/_next/static/media/Vice_City_08.0bbg_xp4hqdvz.jpg?akim=1&imwidth=1440" alt="Downtown, after midnight" loading="lazy" onerror="this.remove()" /><figcaption><span class="meta-label">Fig. 05</span>Downtown, after midnight</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ===== Wallpapers (official artwork) ===== -->
+    <section class="walls snap" id="wallpapers" data-snap>
+      <div class="section-head" data-reveal>
+        <span class="section-kicker">Wallpapers</span>
+        <h2 class="section-title" data-split>Take Leonida home</h2>
+      </div>
+      <div class="walls__grid">
+        <figure class="wall" data-reveal data-cursor="view"><img class="wall__img" src="https://www.rockstargames.com/VI/_next/static/media/Official_Cover_Art_landscape.12.uu2irr.2_a.jpg?akim=1&imwidth=828" alt="Official cover art wallpaper" loading="lazy" onerror="this.closest('.wall').remove()" /><figcaption>Official Cover Art</figcaption></figure>
+        <figure class="wall" data-reveal data-cursor="view"><img class="wall__img" src="https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_01_landscape.12x2gvspcm_3m.jpg?akim=1&imwidth=828" alt="Jason and Lucia wallpaper" loading="lazy" onerror="this.closest('.wall').remove()" /><figcaption>Jason &amp; Lucia</figcaption></figure>
+        <figure class="wall" data-reveal data-cursor="view"><img class="wall__img" src="https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_Motel_landscape.08edvuwtm-20v.jpg?akim=1&imwidth=828" alt="Jason and Lucia at the motel wallpaper" loading="lazy" onerror="this.closest('.wall').remove()" /><figcaption>The Motel</figcaption></figure>
+        <figure class="wall" data-reveal data-cursor="view"><img class="wall__img" src="https://www.rockstargames.com/VI/_next/static/media/Vice_City_Postcard_landscape.0v2njmlk2n-qm.jpg?akim=1&imwidth=828" alt="Vice City postcard wallpaper" loading="lazy" onerror="this.closest('.wall').remove()" /><figcaption>Vice City</figcaption></figure>
+        <figure class="wall" data-reveal data-cursor="view"><img class="wall__img" src="https://www.rockstargames.com/VI/_next/static/media/Grassrivers_Postcard_landscape.15-10i39nhex2.jpg?akim=1&imwidth=828" alt="Grassrivers postcard wallpaper" loading="lazy" onerror="this.closest('.wall').remove()" /><figcaption>Grassrivers</figcaption></figure>
+        <figure class="wall" data-reveal data-cursor="view"><img class="wall__img" src="https://www.rockstargames.com/VI/_next/static/media/Port_Gellhorn_Postcard_landscape.176c2o75nmcr8.jpg?akim=1&imwidth=828" alt="Port Gellhorn postcard wallpaper" loading="lazy" onerror="this.closest('.wall').remove()" /><figcaption>Port Gellhorn</figcaption></figure>
+        <figure class="wall" data-reveal data-cursor="view"><img class="wall__img" src="https://www.rockstargames.com/VI/_next/static/media/Mount_Kalaga_National_Park_Postcard_landscape.0c1cb4ocq16n3.jpg?akim=1&imwidth=828" alt="Mount Kalaga postcard wallpaper" loading="lazy" onerror="this.closest('.wall').remove()" /><figcaption>Mount Kalaga</figcaption></figure>
+        <figure class="wall" data-reveal data-cursor="view"><img class="wall__img" src="https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_03_landscape.0419q._86ukpt.jpg?akim=1&imwidth=828" alt="Jason and Lucia wallpaper" loading="lazy" onerror="this.closest('.wall').remove()" /><figcaption>Leonida Nights</figcaption></figure>
       </div>
     </section>
 
@@ -503,11 +546,30 @@
     </section>
 
     <!-- ===== Pre-order / Newsletter ===== -->
+    <!-- ===== Official cover art (newly revealed) ===== -->
+    <section class="coverart snap" id="coverart" data-snap aria-label="Official cover art">
+      <img class="coverart__img" src="https://www.rockstargames.com/VI/_next/static/media/Official_Cover_Art_landscape.12.uu2irr.2_a.jpg?akim=1&imwidth=2560" alt="Grand Theft Auto VI official cover art — Jason and Lucia in Vice City" loading="lazy" onerror="this.remove()" data-parallax data-speed="-0.1" />
+      <div class="coverart__shade" aria-hidden="true"></div>
+      <div class="coverart__body" data-reveal>
+        <span class="section-kicker">Newly Revealed</span>
+        <h2 class="section-title" data-split>The official cover art</h2>
+        <p class="coverart__text">Jason and Lucia, together against the neon sprawl of Vice City — revealed by Rockstar alongside the June&nbsp;25 pre-order date.</p>
+        <a class="btn btn--primary" href="#preorder" data-magnetic data-transition>Pre-order June&nbsp;25</a>
+      </div>
+    </section>
+
     <section class="preorder snap" id="preorder" data-snap>
       <div class="preorder__card" data-reveal>
         <div class="preorder__glow" aria-hidden="true"></div>
+        <span class="section-kicker">Pre-orders open June 25, 2026</span>
         <h2 class="preorder__title" data-split>Be first into Leonida</h2>
-        <p class="preorder__sub">Join the list for pre-order access, exclusive reveals and your shot at the beta. No spam — just Vice City.</p>
+        <p class="preorder__sub">Pre-orders go live <strong>June&nbsp;25</strong>. Grand Theft Auto VI launches <strong>November&nbsp;19, 2026</strong> on PlayStation&nbsp;5 and Xbox Series X|S. Join the list for pre-order access and exclusive reveals.</p>
+        <div class="preorder__countdown" id="preorderCountdown" aria-label="Countdown to pre-orders opening">
+          <div class="pc__cell"><span class="pc__num" id="pcDays">00</span><span class="pc__label">Days</span></div>
+          <div class="pc__cell"><span class="pc__num" id="pcHours">00</span><span class="pc__label">Hrs</span></div>
+          <div class="pc__cell"><span class="pc__num" id="pcMins">00</span><span class="pc__label">Min</span></div>
+          <div class="pc__cell"><span class="pc__num" id="pcSecs">00</span><span class="pc__label">Sec</span></div>
+        </div>
         <form class="preorder__form" id="signupForm" novalidate>
           <label class="sr-only" for="email">Email address</label>
           <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" required />
@@ -594,11 +656,22 @@
   </button>
   <button class="to-top" id="toTop" aria-label="Back to top" data-magnetic data-transition>↑</button>
 
-  <!-- ===== Motion libraries (GSAP + ScrollTrigger + Lenis) ===== -->
+  <!-- ===== Lightbox (gallery + wallpapers) ===== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox__close" id="lbClose" type="button" aria-label="Close">×</button>
+    <button class="lightbox__nav lightbox__prev" id="lbPrev" type="button" aria-label="Previous image">‹</button>
+    <figure class="lightbox__stage">
+      <img class="lightbox__img" id="lbImg" alt="" />
+      <figcaption class="lightbox__cap"><span id="lbCap"></span><a class="lightbox__open" id="lbOpen" href="#" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__next" id="lbNext" type="button" aria-label="Next image">›</button>
+  </div>
+
+  <!-- ===== Motion libraries (GSAP + ScrollTrigger + Lenis + Three.js) ===== -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="js/main.js?v=16"></script>
+  <script src="js/main.js?v=33"></script>
 </body>
 </html>
